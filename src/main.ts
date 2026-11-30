@@ -81,7 +81,7 @@ function renderHistory(): void {
         <p class="history-meta">${item.engine.toUpperCase()} • ${item.format.toUpperCase()} • ${item.createdAt}</p>
       </div>
       <div class="history-actions">
-        <button type="button" class="ghost-btn play-hist-btn">Play</button>
+        <button type="button" class="subtle-btn play-hist-btn">Play</button>
       </div>
     `;
     (li.querySelector(".history-text") as HTMLParagraphElement).textContent = item.text;

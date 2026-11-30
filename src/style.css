@@ -62,29 +62,18 @@ body {
   display: flex;
   align-items: center;
   gap: 8px;
-  background: #0b1120;
-  padding: 4px 10px;
-  border-radius: 999px;
-}
-
-[data-theme="dark"] .titlebar-brand {
-  background: transparent;
-  padding: 0;
 }
 
 .titlebar-logo {
-  width: 22px;
-  height: 22px;
-  border-radius: 50%;
-  object-fit: cover;
-  mix-blend-mode: screen;
+  width: 24px;
+  height: 24px;
+  object-fit: contain;
 }
 
 .titlebar-wordmark {
   height: 14px;
   width: auto;
   object-fit: contain;
-  mix-blend-mode: screen;
 }
 
 .titlebar-right {
