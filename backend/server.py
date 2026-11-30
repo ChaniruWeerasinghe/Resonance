@@ -7,7 +7,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse
 from pydantic import BaseModel, Field
 
-from tts_engine import EngineType, OUTPUT_DIR, ResonanceTTS, TTSEngineError
+from backend.tts_engine import EngineType, OUTPUT_DIR, ResonanceTTS, TTSEngineError
 
 app = FastAPI(title="Resonance TTS API", version="0.1.0")
 
