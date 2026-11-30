@@ -73,7 +73,7 @@ body {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  background: var(--surface);
+  background: var(--bg);
   border-bottom: 1px solid var(--border);
   user-select: none;
   -webkit-app-region: drag;
