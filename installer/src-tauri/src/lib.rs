@@ -222,7 +222,7 @@ fn create_windows_shortcuts_and_reg(install_dir: &Path, create_desktop: bool) {
          $reg = 'HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\Resonance'; \
          New-Item -Path $reg -Force | Out-Null; \
          Set-ItemProperty -Path $reg -Name 'DisplayName' -Value 'Resonance'; \
-         Set-ItemProperty -Path $reg -Name 'DisplayVersion' -Value '0.1.2'; \
+         Set-ItemProperty -Path $reg -Name 'DisplayVersion' -Value '0.1.3'; \
          Set-ItemProperty -Path $reg -Name 'Publisher' -Value 'Chaniru Weerasinghe'; \
          Set-ItemProperty -Path $reg -Name 'DisplayIcon' -Value '{exe_str}'; \
          Set-ItemProperty -Path $reg -Name 'InstallLocation' -Value '{work_str}'; \
