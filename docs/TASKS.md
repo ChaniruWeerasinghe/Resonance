@@ -16,6 +16,6 @@
 - [x] Wire `tauri-plugin-updater` + generate Tauri signing keypair for 1-click auto-updates
 - [x] Bundle Python TTS backend (`PyInstaller` sidecar) so friends don't need Python installed
 - [x] Build final Windows installer (`npm run tauri build`)
-- [ ] Publish first release (`v0.1.0`) to `Resonance-PC-Releases`
+- [x] Publish first release (`v0.1.0`) to `Resonance-PC-Releases`
 - [ ] Build the Resonance landing & download website (`web/`)
 - [ ] Final report: total disk space (MB) and Wi-Fi data (MB) used
