@@ -27,6 +27,73 @@ const playerTitle = document.getElementById("player-title") as HTMLSpanElement;
 const audioPlayer = document.getElementById("audio-player") as HTMLAudioElement;
 const downloadLink = document.getElementById("download-link") as HTMLAnchorElement;
 const toastEl = document.getElementById("toast") as HTMLDivElement;
+const historyListEl = document.getElementById("history-list") as HTMLUListElement;
+const clearHistoryBtn = document.getElementById("clear-history-btn") as HTMLButtonElement;
+
+interface HistoryItem {
+  text: string;
+  filename: string;
+  url: string;
+  engine: string;
+  format: string;
+  createdAt: string;
+}
+
+const HISTORY_KEY = "resonance_history_v1";
+
+function loadHistory(): HistoryItem[] {
+  try {
+    const raw = localStorage.getItem(HISTORY_KEY);
+    return raw ? (JSON.parse(raw) as HistoryItem[]) : [];
+  } catch {
+    return [];
+  }
+}
+
+function saveHistory(items: HistoryItem[]): void {
+  try {
+    localStorage.setItem(HISTORY_KEY, JSON.stringify(items.slice(0, 10)));
+  } catch {
+    // Ignore storage quota errors
+  }
+}
+
+function renderHistory(): void {
+  const items = loadHistory();
+  historyListEl.innerHTML = "";
+  if (items.length === 0) {
+    const empty = document.createElement("li");
+    empty.className = "history-empty";
+    empty.textContent = "No speech notes yet.";
+    historyListEl.appendChild(empty);
+    return;
+  }
+
+  items.forEach((item) => {
+    const li = document.createElement("li");
+    li.className = "history-item";
+    li.innerHTML = `
+      <div class="history-info">
+        <p class="history-text"></p>
+        <p class="history-meta">${item.engine.toUpperCase()} • ${item.format.toUpperCase()} • ${item.createdAt}</p>
+      </div>
+      <div class="history-actions">
+        <button type="button" class="ghost-btn play-hist-btn">Play</button>
+      </div>
+    `;
+    (li.querySelector(".history-text") as HTMLParagraphElement).textContent = item.text;
+    (li.querySelector(".play-hist-btn") as HTMLButtonElement).addEventListener("click", () => {
+      const audioUrl = `${API_BASE}${item.url}`;
+      audioPlayer.src = audioUrl;
+      downloadLink.href = audioUrl;
+      downloadLink.download = item.filename;
+      playerTitle.textContent = `${item.engine.toUpperCase()} • ${item.format.toUpperCase()}`;
+      playerBox.classList.remove("hidden");
+      void audioPlayer.play().catch(() => undefined);
+    });
+    historyListEl.appendChild(li);
+  });
+}
 
 function showToast(message: string): void {
   if (state.toastTimer) {
@@ -171,6 +238,19 @@ async function generateSpeech(): Promise<void> {
     playerTitle.textContent = `${data.engine.toUpperCase()} • ${data.format.toUpperCase()}`;
     playerBox.classList.remove("hidden");
     await audioPlayer.play().catch(() => undefined);
+
+    const history = loadHistory();
+    history.unshift({
+      text: noteInput.value.trim(),
+      filename: data.filename,
+      url: data.url,
+      engine: data.engine,
+      format: data.format,
+      createdAt: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }),
+    });
+    saveHistory(history);
+    renderHistory();
+
     showToast("Speech note ready.");
   } catch (err) {
     const msg = err instanceof Error ? err.message : "Could not generate speech.";
@@ -205,7 +285,17 @@ clearBtn.addEventListener("click", () => {
 });
 
 noteInput.addEventListener("input", validateNote);
+noteInput.addEventListener("keydown", (e) => {
+  if (e.ctrlKey && e.key === "Enter") {
+    void generateSpeech();
+  }
+});
 generateBtn.addEventListener("click", generateSpeech);
+clearHistoryBtn.addEventListener("click", () => {
+  saveHistory([]);
+  renderHistory();
+  showToast("History cleared.");
+});
 
 setupDropdown("engine-dropdown", (val) => {
   state.engine = val === "online" ? "online" : "offline";
@@ -221,5 +311,6 @@ setupDropdown("speed-dropdown", (val) => {
 });
 
 validateNote();
+renderHistory();
 void checkHealth();
 void loadVoices(state.engine);
