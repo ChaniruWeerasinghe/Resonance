@@ -399,7 +399,8 @@ checkUpdateBtn.addEventListener("click", async () => {
           }
         } else if (event.event === "Finished") {
           updateProgressFill.style.width = "100%";
-          updateStatusMsg.textContent = "Update installed. Restarting...";
+              updateProgressFill.style.width = "100%";
+          updateStatusMsg.textContent = "Update installed. Restarting in a moment...";
         }
       });
       await relaunch();
@@ -420,7 +421,7 @@ checkUpdateBtn.addEventListener("click", async () => {
       updateStatusMsg.textContent = `Update v${update.version} is available.`;
       checkUpdateBtn.textContent = "Download & Install";
     } else {
-      updateStatusMsg.textContent = "You are on the latest version (v0.1.4).";
+      updateStatusMsg.textContent = "You are on the latest version (v0.1.5).";
     }
   } catch {
     updateStatusMsg.textContent = "No published releases found yet (v0.1.4).";

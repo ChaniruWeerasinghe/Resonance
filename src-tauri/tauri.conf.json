@@ -36,6 +36,11 @@
       "icons/icon.ico"
     ],
     "createUpdaterArtifacts": true,
+    "windows": {
+      "nsis": {
+        "installerArgs": ["/S"]
+      }
+    },
     "externalBin": [
       "binaries/resonance-backend"
     ],

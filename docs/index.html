@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Resonance — Free Offline & Online Text-to-Speech for Windows</title>
+    <meta name="description" content="Resonance is a free Windows desktop app that turns written notes into natural speech using offline Kokoro-82M neural voices or online Edge TTS. No API keys, no subscriptions." />
+    <link rel="icon" type="image/png" href="assets/icon.png" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+
+    <!-- NAV -->
+    <header class="navbar">
+      <div class="nav-inner">
+        <a href="#" class="brand">
+          <img src="assets/logo.jpg" alt="Resonance" class="brand-logo" />
+          <img src="assets/logo-text.jpg" alt="RESONANCE" class="brand-wordmark" />
+        </a>
+        <nav class="nav-links">
+          <a href="#features">Features</a>
+          <a href="#install">Install</a>
+          <a href="https://github.com/ChaniruWeerasinghe/Resonance" target="_blank" rel="noreferrer">GitHub</a>
+          <button id="theme-toggle" class="theme-btn" type="button" aria-label="Toggle theme">
+            <!-- moon icon (shown in light mode) -->
+            <svg id="icon-moon" xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+            <!-- sun icon (shown in dark mode) -->
+            <svg id="icon-sun" class="hidden" xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+          </button>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+
+      <!-- HERO -->
+      <section class="hero">
+        <div class="hero-inner">
+          <span class="pill">v0.1.5 &nbsp;·&nbsp; Free &amp; Open Source</span>
+          <h1>Turn written notes into<br/>natural speech — offline.</h1>
+          <p class="hero-sub">
+            A lightweight Windows desktop app powered by offline Kokoro-82M neural voices
+            and online Edge TTS. Zero API keys. Zero subscriptions. Runs on your PC.
+          </p>
+          <div class="hero-actions">
+            <a
+              href="https://github.com/ChaniruWeerasinghe/Resonance-PC-Releases/releases/latest"
+              class="btn-primary"
+              target="_blank"
+              rel="noreferrer"
+            >
+              <svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              Download for Windows
+            </a>
+            <a
+              href="https://github.com/ChaniruWeerasinghe/Resonance-PC-Releases/releases/latest"
+              class="btn-secondary"
+              target="_blank"
+              rel="noreferrer"
+            >
+              Release Notes
+            </a>
+          </div>
+          <p class="hero-note">Windows 10 / 11 &nbsp;·&nbsp; x64 &nbsp;·&nbsp; Free forever</p>
+        </div>
+
+        <!-- App preview card -->
+        <div class="hero-preview">
+          <div class="app-mockup">
+            <div class="mockup-titlebar">
+              <span class="mockup-brand">
+                <img src="assets/logo.jpg" alt="" class="mockup-logo" />
+                RESONANCE
+              </span>
+              <div class="mockup-controls">
+                <span class="ctrl ctrl-min"></span>
+                <span class="ctrl ctrl-max"></span>
+                <span class="ctrl ctrl-close"></span>
+              </div>
+            </div>
+            <div class="mockup-body">
+              <div class="mockup-label">Note</div>
+              <div class="mockup-textarea">Write or paste your note here...</div>
+              <div class="mockup-label mt">Voice &amp; Output</div>
+              <div class="mockup-dropdown">Offline (Kokoro) ▾</div>
+              <div class="mockup-dropdown">Heart (af_heart) ▾</div>
+              <div class="mockup-generate">Generate Speech Note</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- FEATURES -->
+      <section id="features" class="features">
+        <div class="section-inner">
+          <h2 class="section-title">What you get</h2>
+          <div class="feature-grid">
+
+            <div class="feature-card">
+              <div class="feature-icon">
+                <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+              </div>
+              <h3>Offline Neural TTS</h3>
+              <p>Runs Kokoro-82M ONNX locally. No internet needed, no data leaves your device. Exports clean .wav files.</p>
+            </div>
+
+            <div class="feature-card">
+              <div class="feature-icon">
+                <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+              </div>
+              <h3>Online Multi-Language</h3>
+              <p>Access dozens of natural global voices via Microsoft Edge Neural TTS. Instant .mp3 export with speed control.</p>
+            </div>
+
+            <div class="feature-card">
+              <div class="feature-icon">
+                <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+              </div>
+              <h3>Lightweight Desktop</h3>
+              <p>Built on Tauri v2 — tiny binary, low RAM usage, custom light and dark themes, frameless design.</p>
+            </div>
+
+            <div class="feature-card">
+              <div class="feature-icon">
+                <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+              </div>
+              <h3>Fast Workflow</h3>
+              <p>Clipboard paste, Ctrl+Enter shortcut, speed control, and a recent speech-note history panel built in.</p>
+            </div>
+
+            <div class="feature-card">
+              <div class="feature-icon">
+                <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+              </div>
+              <h3>Private by Design</h3>
+              <p>No account, no cloud sync, no telemetry. Everything runs locally on your machine.</p>
+            </div>
+
+            <div class="feature-card">
+              <div class="feature-icon">
+                <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
+              </div>
+              <h3>Auto Updates</h3>
+              <p>In-app update checker with live download progress. No separate installer windows — updates apply silently.</p>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+      <!-- INSTALL -->
+      <section id="install" class="install">
+        <div class="section-inner">
+          <h2 class="section-title">Quick Install</h2>
+          <div class="install-steps">
+            <div class="install-step">
+              <span class="step-num">1</span>
+              <div>
+                <strong>Download the installer</strong>
+                <p>Grab the latest <code>.exe</code> from the releases page.</p>
+              </div>
+            </div>
+            <div class="install-step">
+              <span class="step-num">2</span>
+              <div>
+                <strong>Run through SmartScreen</strong>
+                <p>If Windows SmartScreen appears, click <em>More info</em> then <em>Run anyway</em>. The app is unsigned but safe.</p>
+              </div>
+            </div>
+            <div class="install-step">
+              <span class="step-num">3</span>
+              <div>
+                <strong>Launch Resonance</strong>
+                <p>Both Offline and Online voices are ready out of the box. No setup needed.</p>
+              </div>
+            </div>
+          </div>
+          <a
+            href="https://github.com/ChaniruWeerasinghe/Resonance-PC-Releases/releases/latest"
+            class="btn-primary"
+            target="_blank"
+            rel="noreferrer"
+          >
+            <svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            Download Latest Release
+          </a>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+      <div class="footer-inner">
+        <div class="footer-brand">
+          <img src="assets/logo.jpg" alt="Resonance" class="footer-logo" />
+          <span>Resonance</span>
+        </div>
+        <div class="footer-cols">
+          <div class="footer-col">
+            <span class="footer-heading">Navigation</span>
+            <a href="#features">Features</a>
+            <a href="#install">Install Guide</a>
+            <a href="https://github.com/ChaniruWeerasinghe/Resonance-PC-Releases/releases/latest" target="_blank" rel="noreferrer">Download</a>
+          </div>
+          <div class="footer-col">
+            <span class="footer-heading">Build Stack</span>
+            <span>Tauri v2 &amp; Rust</span>
+            <span>TypeScript &amp; Vite</span>
+            <span>Python · Kokoro-ONNX · Edge-TTS</span>
+          </div>
+          <div class="footer-col">
+            <span class="footer-heading">Source</span>
+            <a href="https://github.com/ChaniruWeerasinghe/Resonance" target="_blank" rel="noreferrer">App Source</a>
+            <a href="https://github.com/ChaniruWeerasinghe/Resonance-PC-Releases" target="_blank" rel="noreferrer">Releases</a>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <span>Developed by Chaniru Weerasinghe</span>
+          <div class="footer-socials">
+            <!-- GitHub with 2-acc dropdown -->
+            <div class="social-gh-wrap">
+              <button class="social-btn gh-trigger" aria-label="GitHub" type="button">
+                <svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
+              </button>
+              <div class="gh-dropdown">
+                <a href="https://github.com/ChaniruWeerasinghe" target="_blank" rel="noreferrer">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
+                  ChaniruWeerasinghe
+                  <span class="gh-tag">New</span>
+                </a>
+                <a href="https://github.com/Chanii2024" target="_blank" rel="noreferrer">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
+                  Chanii2024
+                  <span class="gh-tag">Legacy</span>
+                </a>
+              </div>
+            </div>
+
+            <a href="https://www.linkedin.com/in/chaniru-weerasinghe-36aa2a326/" class="social-btn" target="_blank" rel="noreferrer" aria-label="LinkedIn">
+              <svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+            </a>
+            <a href="https://www.instagram.com/chaniruweerasinghe" class="social-btn" target="_blank" rel="noreferrer" aria-label="Instagram">
+              <svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881z"/></svg>
+            </a>
+            <a href="https://web.facebook.com/Chanii2003/" class="social-btn" target="_blank" rel="noreferrer" aria-label="Facebook">
+              <svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.073C24 5.405 18.627 0 12 0S0 5.405 0 12.073C0 18.1 4.388 23.094 10.125 24v-8.437H7.078v-3.49h3.047V9.41c0-3.025 1.792-4.697 4.533-4.697 1.312 0 2.686.236 2.686.236v2.97h-1.513c-1.491 0-1.956.93-1.956 1.886v2.267h3.328l-.532 3.49h-2.796V24C19.612 23.094 24 18.1 24 12.073z"/></svg>
+            </a>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      // Theme toggle
+      const themeBtn = document.getElementById('theme-toggle');
+      const iconMoon = document.getElementById('icon-moon');
+      const iconSun = document.getElementById('icon-sun');
+      themeBtn.addEventListener('click', () => {
+        const html = document.documentElement;
+        const next = html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        html.setAttribute('data-theme', next);
+        iconMoon.classList.toggle('hidden', next === 'dark');
+        iconSun.classList.toggle('hidden', next !== 'dark');
+      });
+
+      // GitHub dropdown
+      const ghWrap = document.querySelector('.social-gh-wrap');
+      const ghTrigger = ghWrap.querySelector('.gh-trigger');
+      ghTrigger.addEventListener('click', (e) => {
+        e.stopPropagation();
+        ghWrap.classList.toggle('open');
+      });
+      document.addEventListener('click', () => ghWrap.classList.remove('open'));
+    </script>
+
+  </body>
+</html>
