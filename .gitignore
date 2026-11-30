@@ -14,6 +14,7 @@ env/
 
 # Rust / Tauri
 src-tauri/target/
+src-tauri/binaries/
 
 # TTS Models & Generated Audio
 models/

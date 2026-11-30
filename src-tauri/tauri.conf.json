@@ -28,7 +28,13 @@
   "bundle": {
     "active": true,
     "targets": "all",
-    "createUpdaterArtifacts": true
+    "createUpdaterArtifacts": true,
+    "externalBin": [
+      "binaries/resonance-backend"
+    ],
+    "resources": [
+      "../models"
+    ]
   },
   "plugins": {
     "updater": {

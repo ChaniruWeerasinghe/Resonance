@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import os
+import sys
 import uuid
 from dataclasses import dataclass
 from pathlib import Path
@@ -10,9 +11,19 @@ from typing import Literal
 
 EngineType = Literal["offline", "online"]
 
-BASE_DIR = Path(__file__).resolve().parent.parent
-MODELS_DIR = Path(os.environ.get("RESONANCE_MODELS_DIR", BASE_DIR / "models"))
-OUTPUT_DIR = Path(os.environ.get("RESONANCE_OUTPUT_DIR", BASE_DIR / "output"))
+if getattr(sys, "frozen", False):
+    EXE_DIR = Path(sys.executable).resolve().parent
+    APP_DATA_DIR = Path(os.environ.get("LOCALAPPDATA", Path.home())) / "Resonance"
+    BASE_DIR = EXE_DIR
+    _default_models = EXE_DIR / "models" if (EXE_DIR / "models").exists() else APP_DATA_DIR / "models"
+    _default_output = APP_DATA_DIR / "output"
+else:
+    BASE_DIR = Path(__file__).resolve().parent.parent
+    _default_models = BASE_DIR / "models"
+    _default_output = BASE_DIR / "output"
+
+MODELS_DIR = Path(os.environ.get("RESONANCE_MODELS_DIR", _default_models))
+OUTPUT_DIR = Path(os.environ.get("RESONANCE_OUTPUT_DIR", _default_output))
 
 KOKORO_MODEL_PATH = MODELS_DIR / "kokoro-v1.0.onnx"
 KOKORO_VOICES_PATH = MODELS_DIR / "voices-v1.0.bin"
