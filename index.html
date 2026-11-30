@@ -21,6 +21,12 @@
         <button id="theme-toggle" class="titlebar-btn" type="button" aria-label="Toggle theme" title="Toggle light/dark mode">
           <span id="theme-icon">Dark</span>
         </button>
+        <button id="info-btn" class="win-btn" type="button" aria-label="About Resonance" title="About Resonance">
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="6.5" stroke="currentColor" stroke-width="1.3"/><path d="M8 7.2V11.2M8 4.8V5.2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+        </button>
+        <button id="settings-btn" class="win-btn" type="button" aria-label="Settings & Updates" title="Settings &amp; Updates">
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="2.3" stroke="currentColor" stroke-width="1.3"/><path d="M8 1.8V3.2M8 12.8V14.2M1.8 8H3.2M12.8 8H14.2M3.6 3.6L4.6 4.6M11.4 11.4L12.4 12.4M12.4 3.6L11.4 4.6M4.6 11.4L3.6 12.4" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>
+        </button>
         <div class="window-controls">
           <button id="win-min" class="win-btn" type="button" aria-label="Minimize" title="Minimize">
             <svg width="12" height="12" viewBox="0 0 12 12"><rect x="2" y="5.5" width="8" height="1.2" rx="0.6" fill="currentColor"/></svg>
@@ -128,6 +134,40 @@
           <li class="history-empty">No speech notes yet.</li>
         </ul>
       </section>
+    </div>
+
+    <div id="info-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="info-title">
+      <div class="modal-card">
+        <div class="panel-bar">
+          <span id="info-title" class="panel-label">About Resonance</span>
+          <button id="close-info-btn" class="subtle-btn" type="button">Close</button>
+        </div>
+        <div class="modal-body">
+          <p><strong>Version:</strong> 0.1.0</p>
+          <p><strong>Engines:</strong> Offline (Kokoro-82M ONNX) &amp; Online (Edge Neural TTS)</p>
+          <p><strong>Shortcut:</strong> <code>Ctrl + Enter</code> to generate speech note</p>
+          <p class="muted-note">Built for fast, private, and free note-to-speech conversion.</p>
+        </div>
+      </div>
+    </div>
+
+    <div id="settings-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="settings-title">
+      <div class="modal-card">
+        <div class="panel-bar">
+          <span id="settings-title" class="panel-label">Settings &amp; Software Updates</span>
+          <button id="close-settings-btn" class="subtle-btn" type="button">Close</button>
+        </div>
+        <div class="modal-body">
+          <div class="update-row">
+            <div>
+              <p class="update-label">Current Version</p>
+              <p class="update-version">v0.1.0</p>
+            </div>
+            <button id="check-update-btn" class="primary-btn update-btn" type="button">Check for Updates</button>
+          </div>
+          <p id="update-status-msg" class="update-status-msg">Up to date.</p>
+        </div>
+      </div>
     </div>
 
     <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>

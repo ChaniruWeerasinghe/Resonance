@@ -327,3 +327,46 @@ try {
 } catch {
   // Ignore when running in browser preview
 }
+
+// Info & Settings modals
+const infoModal = document.getElementById("info-modal") as HTMLDivElement;
+const settingsModal = document.getElementById("settings-modal") as HTMLDivElement;
+const checkUpdateBtn = document.getElementById("check-update-btn") as HTMLButtonElement;
+const updateStatusMsg = document.getElementById("update-status-msg") as HTMLParagraphElement;
+
+document.getElementById("info-btn")?.addEventListener("click", () => infoModal.classList.remove("hidden"));
+document.getElementById("close-info-btn")?.addEventListener("click", () => infoModal.classList.add("hidden"));
+infoModal.addEventListener("click", (e) => {
+  if (e.target === infoModal) infoModal.classList.add("hidden");
+});
+
+document.getElementById("settings-btn")?.addEventListener("click", () => settingsModal.classList.remove("hidden"));
+document.getElementById("close-settings-btn")?.addEventListener("click", () => settingsModal.classList.add("hidden"));
+settingsModal.addEventListener("click", (e) => {
+  if (e.target === settingsModal) settingsModal.classList.add("hidden");
+});
+
+checkUpdateBtn.addEventListener("click", async () => {
+  checkUpdateBtn.disabled = true;
+  updateStatusMsg.textContent = "Checking for updates...";
+  try {
+    const res = await fetch(
+      "https://github.com/ChaniruWeerasinghe/Resonance-PC-Releases/releases/latest/download/latest.json"
+    );
+    if (!res.ok) {
+      updateStatusMsg.textContent = "No published releases found yet (v0.1.0).";
+      return;
+    }
+    const data = (await res.json()) as { version?: string };
+    if (data.version && data.version !== "0.1.0") {
+      updateStatusMsg.textContent = `Update available: v${data.version}`;
+      showToast(`Resonance v${data.version} is available.`);
+    } else {
+      updateStatusMsg.textContent = "You are on the latest version (v0.1.0).";
+    }
+  } catch {
+    updateStatusMsg.textContent = "Could not reach update server.";
+  } finally {
+    checkUpdateBtn.disabled = false;
+  }
+});
