@@ -177,14 +177,57 @@ body {
   color: #ffffff;
 }
 
-/* Main Workspace */
-.app-shell {
-  width: 100%;
-  max-width: 1040px;
-  margin: 0 auto;
-  padding: 14px 20px 18px;
+/* App Layout with Left Sidebar */
+.app-layout {
   flex: 1;
   min-height: 0;
+  display: flex;
+}
+
+.sidebar {
+  width: 168px;
+  flex-shrink: 0;
+  background: var(--surface);
+  border-right: 1px solid var(--border);
+  padding: 12px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.nav-tab {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  width: 100%;
+  padding: 9px 11px;
+  border: 1px solid transparent;
+  border-radius: 9px;
+  background: transparent;
+  color: var(--text-muted);
+  font: inherit;
+  font-size: 0.84rem;
+  font-weight: 600;
+  cursor: pointer;
+  text-align: left;
+  transition: background 0.14s ease, color 0.14s ease;
+}
+
+.nav-tab:hover {
+  background: var(--accent-soft);
+  color: var(--text);
+}
+
+.nav-tab.active {
+  background: var(--accent);
+  color: #ffffff;
+}
+
+.app-shell {
+  width: 100%;
+  flex: 1;
+  min-height: 0;
+  padding: 16px 18px;
   display: flex;
   flex-direction: column;
   overflow-y: auto;
@@ -196,14 +239,36 @@ body {
   display: none;
 }
 
+.tab-view {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
 .workspace-grid {
   display: grid;
   grid-template-columns: 1.4fr 1fr;
   gap: 14px;
-  align-items: stretch;
+  flex: 1;
 }
 
-@media (max-width: 660px) {
+@media (max-width: 680px) {
+  .app-layout {
+    flex-direction: column;
+  }
+
+  .sidebar {
+    width: 100%;
+    flex-direction: row;
+    border-right: none;
+    border-bottom: 1px solid var(--border);
+    padding: 8px 12px;
+  }
+
+  .nav-tab {
+    justify-content: center;
+  }
+
   .workspace-grid {
     grid-template-columns: 1fr;
   }
@@ -252,10 +317,16 @@ body {
   background: var(--accent-soft);
 }
 
+.editor-panel {
+  display: flex;
+  flex-direction: column;
+}
+
 textarea#note-input {
   width: 100%;
+  flex: 1;
   min-height: 175px;
-  resize: vertical;
+  resize: none;
   border: 1px solid var(--border);
   border-radius: 9px;
   padding: 12px;
@@ -410,7 +481,8 @@ audio#audio-player {
 }
 
 .history-panel {
-  margin-top: 14px;
+  margin-top: 0;
+  flex: 1;
 }
 
 .history-list {

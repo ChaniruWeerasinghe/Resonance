@@ -92,6 +92,7 @@ function renderHistory(): void {
       downloadLink.download = item.filename;
       playerTitle.textContent = `${item.engine.toUpperCase()} • ${item.format.toUpperCase()}`;
       playerBox.classList.remove("hidden");
+      switchTab("studio");
       void audioPlayer.play().catch(() => undefined);
     });
     historyListEl.appendChild(li);
@@ -327,6 +328,24 @@ try {
 } catch {
   // Ignore when running in browser preview
 }
+
+// Sidebar tabs
+const navTabs = document.querySelectorAll<HTMLButtonElement>(".nav-tab");
+const tabStudio = document.getElementById("tab-studio") as HTMLDivElement;
+const tabHistory = document.getElementById("tab-history") as HTMLDivElement;
+
+function switchTab(tab: "studio" | "history"): void {
+  navTabs.forEach((btn) => btn.classList.toggle("active", btn.dataset.tab === tab));
+  tabStudio.classList.toggle("hidden", tab !== "studio");
+  tabHistory.classList.toggle("hidden", tab !== "history");
+}
+
+navTabs.forEach((btn) => {
+  btn.addEventListener("click", () => {
+    const target = btn.dataset.tab === "history" ? "history" : "studio";
+    switchTab(target);
+  });
+});
 
 // Info & Settings modals
 const infoModal = document.getElementById("info-modal") as HTMLDivElement;
