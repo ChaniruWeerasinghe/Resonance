@@ -25,8 +25,8 @@ const pasteBtn = document.getElementById("paste-btn") as HTMLButtonElement;
 const clearBtn = document.getElementById("clear-btn") as HTMLButtonElement;
 const themeToggleBtn = document.getElementById("theme-toggle") as HTMLButtonElement;
 const themeIcon = document.getElementById("theme-icon") as HTMLSpanElement;
-const statusPill = document.getElementById("backend-status") as HTMLSpanElement;
-const statusText = statusPill.querySelector(".status-text") as HTMLSpanElement;
+const statusPill = document.getElementById("backend-status") as HTMLSpanElement | null;
+const statusText = statusPill?.querySelector(".status-text") as HTMLSpanElement | null;
 const playerBox = document.getElementById("player-box") as HTMLDivElement;
 const playerTitle = document.getElementById("player-title") as HTMLSpanElement;
 const audioPlayer = document.getElementById("audio-player") as HTMLAudioElement;
@@ -199,6 +199,7 @@ async function loadVoices(engine: "offline" | "online"): Promise<void> {
 }
 
 async function checkHealth(): Promise<void> {
+  if (!statusPill || !statusText) return;
   try {
     const res = await fetch(`${API_BASE}/health`);
     if (!res.ok) throw new Error("Health check failed");

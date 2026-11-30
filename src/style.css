@@ -751,7 +751,7 @@ audio#audio-player {
   position: fixed;
   inset: 0;
   z-index: 40;
-  background: rgba(11, 17, 32, 0.45);
+  background: rgba(0, 0, 0, 0.55);
   display: grid;
   place-items: center;
   padding: 20px;
