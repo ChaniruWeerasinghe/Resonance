@@ -1,3 +1,4 @@
+import { getVersion } from "@tauri-apps/api/app";
 import { invoke } from "@tauri-apps/api/core";
 import { listen } from "@tauri-apps/api/event";
 import { getCurrentWindow } from "@tauri-apps/api/window";
@@ -156,6 +157,13 @@ void listen<{ percent: number; status: string }>("install-progress", (event) => 
     window.setTimeout(() => showStep(isUninstallMode ? "uninstalled" : "done"), 350);
   }
 });
+
+void getVersion()
+  .then((ver) => {
+    const meta = document.getElementById("rail-meta");
+    if (meta) meta.textContent = `v${ver} • Windows x64`;
+  })
+  .catch(() => undefined);
 
 void invoke<boolean>("is_uninstall_mode")
   .then((uninstall) => {
