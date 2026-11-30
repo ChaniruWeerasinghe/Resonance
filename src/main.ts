@@ -370,16 +370,55 @@ settingsModal.addEventListener("click", (e) => {
   if (e.target === settingsModal) settingsModal.classList.add("hidden");
 });
 
+const updateProgressWrap = document.getElementById("update-progress-wrap") as HTMLDivElement;
+const updateProgressFill = document.getElementById("update-progress-fill") as HTMLDivElement;
+let pendingUpdate: Awaited<ReturnType<typeof check>> = null;
+
 checkUpdateBtn.addEventListener("click", async () => {
+  if (pendingUpdate) {
+    checkUpdateBtn.disabled = true;
+    checkUpdateBtn.textContent = "Downloading...";
+    updateProgressWrap.classList.remove("hidden");
+    let downloaded = 0;
+    let total = 0;
+
+    try {
+      await pendingUpdate.downloadAndInstall((event) => {
+        if (event.event === "Started") {
+          total = event.data.contentLength ?? 0;
+        } else if (event.event === "Progress") {
+          downloaded += event.data.chunkLength;
+          const dlMb = (downloaded / (1024 * 1024)).toFixed(1);
+          if (total > 0) {
+            const totalMb = (total / (1024 * 1024)).toFixed(1);
+            const pct = Math.min(100, Math.round((downloaded / total) * 100));
+            updateProgressFill.style.width = `${pct}%`;
+            updateStatusMsg.textContent = `Downloading v${pendingUpdate?.version}... ${dlMb} MB / ${totalMb} MB (${pct}%)`;
+          } else {
+            updateStatusMsg.textContent = `Downloading v${pendingUpdate?.version}... ${dlMb} MB`;
+          }
+        } else if (event.event === "Finished") {
+          updateProgressFill.style.width = "100%";
+          updateStatusMsg.textContent = "Update installed. Restarting...";
+        }
+      });
+      await relaunch();
+    } catch {
+      updateStatusMsg.textContent = "Update download failed.";
+      checkUpdateBtn.disabled = false;
+      checkUpdateBtn.textContent = "Download & Install";
+    }
+    return;
+  }
+
   checkUpdateBtn.disabled = true;
   updateStatusMsg.textContent = "Checking for updates...";
   try {
     const update = await check();
     if (update) {
-      updateStatusMsg.textContent = `Downloading v${update.version}...`;
-      await update.downloadAndInstall();
-      updateStatusMsg.textContent = "Update installed. Restarting...";
-      await relaunch();
+      pendingUpdate = update;
+      updateStatusMsg.textContent = `Update v${update.version} is available.`;
+      checkUpdateBtn.textContent = "Download & Install";
     } else {
       updateStatusMsg.textContent = "You are on the latest version (v0.1.4).";
     }

@@ -815,3 +815,20 @@ audio#audio-player {
   font-size: 0.82rem;
   color: var(--text-muted);
 }
+
+.update-progress-wrap {
+  width: 100%;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--surface-elevated);
+  border: 1px solid var(--border);
+  overflow: hidden;
+  margin-top: 8px;
+}
+
+.update-progress-fill {
+  width: 0%;
+  height: 100%;
+  background: var(--accent);
+  transition: width 0.15s ease;
+}
