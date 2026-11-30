@@ -206,7 +206,8 @@ fn create_windows_shortcuts_and_reg(install_dir: &Path, create_desktop: bool) {
     let desktop_cmd = if create_desktop {
         format!(
             "$ws = New-Object -ComObject WScript.Shell; \
-             $d = $ws.CreateShortcut(\"$env:USERPROFILE\\Desktop\\Resonance.lnk\"); \
+             $desk = [Environment]::GetFolderPath('Desktop'); \
+             $d = $ws.CreateShortcut(\"$desk\\Resonance.lnk\"); \
              $d.TargetPath = '{exe_str}'; $d.WorkingDirectory = '{work_str}'; $d.Save();"
         )
     } else {
