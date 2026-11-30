@@ -425,7 +425,7 @@ checkUpdateBtn.addEventListener("click", async () => {
       updateStatusMsg.textContent = "You are on the latest version (v0.1.5).";
     }
   } catch {
-    updateStatusMsg.textContent = "No published releases found yet (v0.1.4).";
+    updateStatusMsg.textContent = "No published releases found yet (v0.1.5).";
   } finally {
     checkUpdateBtn.disabled = false;
   }
