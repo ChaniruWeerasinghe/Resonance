@@ -309,6 +309,7 @@ clearHistoryBtn.addEventListener("click", () => {
 setupDropdown("engine-dropdown", (val) => {
   state.engine = val === "online" ? "online" : "offline";
   void loadVoices(state.engine);
+  void checkModelStatus();
 });
 
 setupDropdown("voice-dropdown", (val) => {
@@ -429,3 +430,135 @@ checkUpdateBtn.addEventListener("click", async () => {
     checkUpdateBtn.disabled = false;
   }
 });
+
+// ---------------------------------------------------------------------------
+// Model download (in-app offline voice pack)
+// ---------------------------------------------------------------------------
+const modelBanner = document.getElementById("model-download-banner") as HTMLDivElement;
+const modelDlProgress = document.getElementById("model-dl-progress") as HTMLDivElement;
+const modelDownloadBtn = document.getElementById("model-download-btn") as HTMLButtonElement;
+const modelDlLabel = document.getElementById("model-dl-label") as HTMLSpanElement;
+const modelDlPct = document.getElementById("model-dl-pct") as HTMLSpanElement;
+const modelDlFill = document.getElementById("model-dl-fill") as HTMLDivElement;
+const modelDlBytes = document.getElementById("model-dl-bytes") as HTMLSpanElement;
+
+async function checkModelStatus(): Promise<void> {
+  if (state.engine !== "offline") {
+    modelBanner.classList.add("hidden");
+    modelDlProgress.classList.add("hidden");
+    return;
+  }
+  try {
+    const res = await fetch(`${API_BASE}/models/status`);
+    if (!res.ok) return;
+    const data = (await res.json()) as { ready: boolean };
+    if (!data.ready) {
+      modelBanner.classList.remove("hidden");
+      modelDlProgress.classList.add("hidden");
+    } else {
+      modelBanner.classList.add("hidden");
+      modelDlProgress.classList.add("hidden");
+    }
+  } catch {
+    // backend not running yet — don't show banner
+  }
+}
+
+function formatMb(bytes: number): string {
+  return (bytes / (1024 * 1024)).toFixed(1) + " MB";
+}
+
+modelDownloadBtn.addEventListener("click", () => {
+  modelBanner.classList.add("hidden");
+  modelDlProgress.classList.remove("hidden");
+  modelDownloadBtn.disabled = true;
+  modelDlLabel.textContent = "Connecting...";
+  modelDlPct.textContent = "0%";
+  modelDlFill.style.width = "0%";
+  modelDlBytes.textContent = "";
+
+  const es = new EventSource(`${API_BASE}/models/download/stream`);
+
+  es.onmessage = (e) => {
+    try {
+      const msg = JSON.parse(e.data) as {
+        event: string;
+        file?: string;
+        downloaded?: number;
+        total?: number;
+        pct?: number;
+        message?: string;
+      };
+
+      if (msg.event === "busy") {
+        modelDlLabel.textContent = "Download already in progress...";
+        return;
+      }
+
+      if (msg.event === "skip") {
+        modelDlLabel.textContent = `Skipping ${msg.file ?? ""}...`;
+        return;
+      }
+
+      if (msg.event === "progress") {
+        const pct = msg.pct ?? 0;
+        const dl = msg.downloaded ?? 0;
+        const tot = msg.total ?? 0;
+        modelDlFill.style.width = `${pct}%`;
+        modelDlPct.textContent = `${pct}%`;
+        modelDlLabel.textContent = `Downloading ${msg.file ?? ""}...`;
+        modelDlBytes.textContent =
+          tot > 0 ? `${formatMb(dl)} / ${formatMb(tot)}` : formatMb(dl);
+        return;
+      }
+
+      if (msg.event === "file_done") {
+        modelDlLabel.textContent = `${msg.file ?? "File"} ready.`;
+        return;
+      }
+
+      if (msg.event === "done") {
+        es.close();
+        modelDlFill.style.width = "100%";
+        modelDlPct.textContent = "100%";
+        modelDlLabel.textContent = "Voice pack installed.";
+        modelDlBytes.textContent = "";
+        showToast("Offline voice pack ready. You can now use Offline mode.");
+        // Reload voices now that models exist
+        void loadVoices("offline");
+        setTimeout(() => {
+          modelDlProgress.classList.add("hidden");
+        }, 3000);
+        return;
+      }
+
+      if (msg.event === "error") {
+        es.close();
+        modelDlLabel.textContent = `Download failed: ${msg.message ?? "unknown error"}`;
+        modelDlPct.textContent = "";
+        modelDownloadBtn.disabled = false;
+        // Show banner again so user can retry
+        setTimeout(() => {
+          modelDlProgress.classList.add("hidden");
+          modelBanner.classList.remove("hidden");
+        }, 4000);
+      }
+    } catch {
+      // ignore parse errors
+    }
+  };
+
+  es.onerror = () => {
+    es.close();
+    modelDlLabel.textContent = "Connection to backend lost. Please retry.";
+    modelDlPct.textContent = "";
+    modelDownloadBtn.disabled = false;
+    setTimeout(() => {
+      modelDlProgress.classList.add("hidden");
+      modelBanner.classList.remove("hidden");
+    }, 3000);
+  };
+});
+
+// Check model status on startup
+void checkModelStatus();

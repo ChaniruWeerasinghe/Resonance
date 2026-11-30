@@ -92,6 +92,27 @@
                 </div>
               </div>
 
+              <!-- Model download banner (shown only when offline + models missing) -->
+              <div id="model-download-banner" class="model-download-banner hidden">
+                <div class="model-banner-info">
+                  <span class="model-banner-title">Offline Voice Pack not installed</span>
+                  <span class="model-banner-sub">~337 MB &nbsp;·&nbsp; One-time download</span>
+                </div>
+                <button id="model-download-btn" class="model-download-btn" type="button">Download</button>
+              </div>
+
+              <!-- Download progress (shown while downloading) -->
+              <div id="model-dl-progress" class="model-dl-progress hidden">
+                <div class="model-dl-header">
+                  <span id="model-dl-label">Downloading voice pack...</span>
+                  <span id="model-dl-pct">0%</span>
+                </div>
+                <div class="model-dl-track">
+                  <div id="model-dl-fill" class="model-dl-fill"></div>
+                </div>
+                <span id="model-dl-bytes" class="model-dl-bytes">0 MB / 337 MB</span>
+              </div>
+
               <div class="control-group">
                 <label>Voice</label>
                 <div class="custom-dropdown" id="voice-dropdown">

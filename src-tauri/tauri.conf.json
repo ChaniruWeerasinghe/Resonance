@@ -43,9 +43,6 @@
     },
     "externalBin": [
       "binaries/resonance-backend"
-    ],
-    "resources": [
-      "../models"
     ]
   },
   "plugins": {
