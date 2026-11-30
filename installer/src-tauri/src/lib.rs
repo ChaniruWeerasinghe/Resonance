@@ -1,6 +1,6 @@
 use serde::Serialize;
 use std::fs::{self, File};
-use std::io::{self, Read, Seek, SeekFrom};
+use std::io::{self, Read, Seek, SeekFrom, Write};
 use std::path::{Path, PathBuf};
 use std::process::Command;
 use tauri::{Emitter, Window};
@@ -12,6 +12,11 @@ const TRAILER_MAGIC: &[u8; 8] = b"RESONANC";
 struct ProgressPayload {
     percent: u8,
     status: String,
+}
+
+#[tauri::command]
+fn is_uninstall_mode() -> bool {
+    std::env::args().any(|a| a == "--uninstall")
 }
 
 #[tauri::command]
@@ -95,6 +100,26 @@ impl Seek for SubReader {
     }
 }
 
+fn write_uninstaller_binary(exe_path: &Path, target_dir: &Path, header_len: u64) {
+    let uninstaller_path = target_dir.join("resonance-uninstall.exe");
+    if let (Ok(mut src), Ok(mut dst)) = (File::open(exe_path), File::create(&uninstaller_path)) {
+        let mut remaining = header_len;
+        let mut buf = [0u8; 65536];
+        while remaining > 0 {
+            let chunk = (remaining as usize).min(buf.len());
+            if let Ok(n) = src.read(&mut buf[..chunk]) {
+                if n == 0 {
+                    break;
+                }
+                let _ = dst.write_all(&buf[..n]);
+                remaining -= n as u64;
+            } else {
+                break;
+            }
+        }
+    }
+}
+
 #[tauri::command]
 fn start_install(window: Window, install_dir: String, create_shortcut: bool) -> Result<(), String> {
     let target_dir = PathBuf::from(install_dir.trim());
@@ -124,6 +149,7 @@ fn start_install(window: Window, install_dir: String, create_shortcut: bool) -> 
                 return;
             }
         };
+        let header_len = reader.start;
 
         let mut archive = match ZipArchive::new(reader) {
             Ok(a) => a,
@@ -146,8 +172,8 @@ fn start_install(window: Window, install_dir: String, create_shortcut: bool) -> 
             };
 
             let out_path = target_dir.join(&rel_path);
-            let pct = 10 + (((i + 1) * 80) / total) as u8;
-            emit_progress(&window, pct.min(90), &format!("Extracting {}", rel_path.display()));
+            let pct = 10 + (((i + 1) * 78) / total) as u8;
+            emit_progress(&window, pct.min(88), &format!("Extracting {}", rel_path.display()));
 
             if file.is_dir() {
                 let _ = fs::create_dir_all(&out_path);
@@ -161,17 +187,20 @@ fn start_install(window: Window, install_dir: String, create_shortcut: bool) -> 
             }
         }
 
-        emit_progress(&window, 94, "Creating shortcuts...");
-        create_windows_shortcuts(&target_dir, create_shortcut);
+        emit_progress(&window, 92, "Registering uninstaller & shortcuts...");
+        write_uninstaller_binary(&exe_path, &target_dir, header_len);
+        create_windows_shortcuts_and_reg(&target_dir, create_shortcut);
         emit_progress(&window, 100, "Installation complete");
     });
 
     Ok(())
 }
 
-fn create_windows_shortcuts(install_dir: &Path, create_desktop: bool) {
+fn create_windows_shortcuts_and_reg(install_dir: &Path, create_desktop: bool) {
     let exe_path = install_dir.join("resonance.exe");
+    let uninst_path = install_dir.join("resonance-uninstall.exe");
     let exe_str = exe_path.to_string_lossy().replace('\'', "''");
+    let uninst_str = uninst_path.to_string_lossy().replace('\'', "''");
     let work_str = install_dir.to_string_lossy().replace('\'', "''");
 
     let desktop_cmd = if create_desktop {
@@ -188,7 +217,17 @@ fn create_windows_shortcuts(install_dir: &Path, create_desktop: bool) {
         "$ws = New-Object -ComObject WScript.Shell; \
          $sm = \"$env:APPDATA\\Microsoft\\Windows\\Start Menu\\Programs\\Resonance.lnk\"; \
          $s = $ws.CreateShortcut($sm); \
-         $s.TargetPath = '{exe_str}'; $s.WorkingDirectory = '{work_str}'; $s.Save();"
+         $s.TargetPath = '{exe_str}'; $s.WorkingDirectory = '{work_str}'; $s.Save(); \
+         $reg = 'HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\Resonance'; \
+         New-Item -Path $reg -Force | Out-Null; \
+         Set-ItemProperty -Path $reg -Name 'DisplayName' -Value 'Resonance'; \
+         Set-ItemProperty -Path $reg -Name 'DisplayVersion' -Value '0.1.2'; \
+         Set-ItemProperty -Path $reg -Name 'Publisher' -Value 'Chaniru Weerasinghe'; \
+         Set-ItemProperty -Path $reg -Name 'DisplayIcon' -Value '{exe_str}'; \
+         Set-ItemProperty -Path $reg -Name 'InstallLocation' -Value '{work_str}'; \
+         Set-ItemProperty -Path $reg -Name 'UninstallString' -Value '\"{uninst_str}\" --uninstall'; \
+         Set-ItemProperty -Path $reg -Name 'NoModify' -Value 1 -Type DWord; \
+         Set-ItemProperty -Path $reg -Name 'NoRepair' -Value 1 -Type DWord;"
     );
 
     let full_cmd = format!("{desktop_cmd} {start_cmd}");
@@ -201,6 +240,54 @@ fn create_windows_shortcuts(install_dir: &Path, create_desktop: bool) {
             .creation_flags(CREATE_NO_WINDOW)
             .output();
     }
+}
+
+#[tauri::command]
+fn start_uninstall(window: Window, remove_data: bool) -> Result<(), String> {
+    std::thread::spawn(move || {
+        emit_progress(&window, 20, "Stopping Resonance...");
+        let install_dir = std::env::current_exe()
+            .ok()
+            .and_then(|p| p.parent().map(|d| d.to_path_buf()))
+            .unwrap_or_else(|| PathBuf::from(get_default_install_dir()));
+
+        let dir_str = install_dir.to_string_lossy().replace('\'', "''");
+        let remove_data_cmd = if remove_data {
+            format!("Remove-Item -Recurse -Force '{dir_str}\\output' -ErrorAction SilentlyContinue;")
+        } else {
+            String::new()
+        };
+
+        let ps_cmd = format!(
+            "Stop-Process -Name 'resonance','resonance-backend' -Force -ErrorAction SilentlyContinue; \
+             Remove-Item -Force \"$env:USERPROFILE\\Desktop\\Resonance.lnk\", \"$env:APPDATA\\Microsoft\\Windows\\Start Menu\\Programs\\Resonance.lnk\" -ErrorAction SilentlyContinue; \
+             Remove-Item -Recurse -Force 'HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\Resonance' -ErrorAction SilentlyContinue; \
+             Remove-Item -Force '{dir_str}\\resonance.exe', '{dir_str}\\resonance-backend.exe' -ErrorAction SilentlyContinue; \
+             Remove-Item -Recurse -Force '{dir_str}\\models' -ErrorAction SilentlyContinue; \
+             {remove_data_cmd}"
+        );
+
+        emit_progress(&window, 65, "Removing files & shortcuts...");
+        #[cfg(windows)]
+        {
+            use std::os::windows::process::CommandExt;
+            const CREATE_NO_WINDOW: u32 = 0x08000000;
+            let _ = Command::new("powershell")
+                .args(["-NoProfile", "-Command", &ps_cmd])
+                .creation_flags(CREATE_NO_WINDOW)
+                .output();
+
+            // Schedule cleanup of resonance-uninstall.exe after it exits
+            let _ = Command::new("cmd")
+                .args(["/C", &format!("ping 127.0.0.1 -n 3 > nul & rmdir /s /q \"{}\"", install_dir.display())])
+                .creation_flags(CREATE_NO_WINDOW)
+                .spawn();
+        }
+
+        emit_progress(&window, 100, "Uninstall complete");
+    });
+
+    Ok(())
 }
 
 #[tauri::command]
@@ -219,8 +306,10 @@ fn launch_app(install_dir: String) -> Result<(), String> {
 pub fn run() {
     tauri::Builder::default()
         .invoke_handler(tauri::generate_handler![
+            is_uninstall_mode,
             get_default_install_dir,
             start_install,
+            start_uninstall,
             launch_app
         ])
         .run(tauri::generate_context!())

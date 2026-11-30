@@ -2,10 +2,11 @@ import { invoke } from "@tauri-apps/api/core";
 import { listen } from "@tauri-apps/api/event";
 import { getCurrentWindow } from "@tauri-apps/api/window";
 
-type Step = "welcome" | "terms" | "options" | "installing" | "done";
-const order: Step[] = ["welcome", "terms", "options", "installing", "done"];
+type Step = "welcome" | "terms" | "options" | "installing" | "done" | "uninstall" | "uninstalled";
+const order: Step[] = ["welcome", "terms", "options", "installing", "done", "uninstall", "uninstalled"];
 let current: Step = "welcome";
 let installedDir = "";
+let isUninstallMode = false;
 
 const agreeCheck = document.getElementById("agree-check") as HTMLInputElement;
 const shortcutCheck = document.getElementById("shortcut-check") as HTMLInputElement;
@@ -46,8 +47,11 @@ function showStep(step: Step): void {
     el.classList.toggle("active", el.dataset.step === step);
   });
 
-  backBtn.classList.toggle("hidden", step === "welcome" || step === "installing" || step === "done");
-  cancelBtn.classList.toggle("hidden", step === "installing" || step === "done");
+  backBtn.classList.toggle(
+    "hidden",
+    step === "welcome" || step === "installing" || step === "done" || step === "uninstall" || step === "uninstalled"
+  );
+  cancelBtn.classList.toggle("hidden", step === "installing" || step === "done" || step === "uninstalled");
 
   if (step === "terms") {
     nextBtn.disabled = !agreeCheck.checked;
@@ -61,7 +65,8 @@ function showStep(step: Step): void {
 
   if (step === "welcome" || step === "terms") nextBtn.textContent = "Next";
   else if (step === "options") nextBtn.textContent = "Install";
-  else if (step === "installing") nextBtn.textContent = "Installing...";
+  else if (step === "installing") nextBtn.textContent = isUninstallMode ? "Uninstalling..." : "Installing...";
+  else if (step === "uninstall") nextBtn.textContent = "Uninstall";
   else nextBtn.textContent = "Finish";
 }
 
@@ -97,10 +102,20 @@ nextBtn.addEventListener("click", async () => {
   if (current === "welcome") showStep("terms");
   else if (current === "terms" && agreeCheck.checked) showStep("options");
   else if (current === "options" && validatePath()) await runInstall();
-  else if (current === "done") {
+  else if (current === "uninstall") {
+    const removeData = (document.getElementById("remove-data-check") as HTMLInputElement).checked;
+    showStep("installing");
+    await invoke("start_uninstall", { removeData }).catch(() => undefined);
+  } else if (current === "done") {
     if (launchCheck.checked) {
       await invoke("launch_app", { installDir: installedDir }).catch(() => undefined);
     }
+    try {
+      await getCurrentWindow().close();
+    } catch {
+      window.close();
+    }
+  } else if (current === "uninstalled") {
     try {
       await getCurrentWindow().close();
     } catch {
@@ -138,8 +153,13 @@ void listen<{ percent: number; status: string }>("install-progress", (event) => 
   progressFill.style.width = `${percent}%`;
   installStatus.textContent = `${percent}% — ${status}`;
   if (percent >= 100) {
-    window.setTimeout(() => showStep("done"), 350);
+    window.setTimeout(() => showStep(isUninstallMode ? "uninstalled" : "done"), 350);
   }
 });
 
-showStep("welcome");
+void invoke<boolean>("is_uninstall_mode")
+  .then((uninstall) => {
+    isUninstallMode = uninstall;
+    showStep(uninstall ? "uninstall" : "welcome");
+  })
+  .catch(() => showStep("welcome"));
