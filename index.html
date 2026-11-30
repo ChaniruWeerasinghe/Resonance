@@ -136,17 +136,50 @@
       </section>
     </div>
 
-    <div id="info-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="info-title">
-      <div class="modal-card">
+    <div id="info-modal" class="about-page hidden" role="dialog" aria-modal="true" aria-labelledby="info-title">
+      <div class="about-container">
         <div class="panel-bar">
-          <span id="info-title" class="panel-label">About Resonance</span>
-          <button id="close-info-btn" class="subtle-btn" type="button">Close</button>
+          <div class="about-header-brand">
+            <img src="/logo.jpg" alt="Resonance logo" class="titlebar-logo" />
+            <span id="info-title" class="panel-label">About Resonance</span>
+            <span class="about-badge">v0.1.0</span>
+          </div>
+          <button id="close-info-btn" class="subtle-btn" type="button">Back to App</button>
         </div>
-        <div class="modal-body">
-          <p><strong>Version:</strong> 0.1.0</p>
-          <p><strong>Engines:</strong> Offline (Kokoro-82M ONNX) &amp; Online (Edge Neural TTS)</p>
-          <p><strong>Shortcut:</strong> <code>Ctrl + Enter</code> to generate speech note</p>
-          <p class="muted-note">Built for fast, private, and free note-to-speech conversion.</p>
+
+        <p class="about-desc">
+          Resonance is a lightweight, free desktop text-to-speech tool built to turn written notes into natural spoken audio notes—privately offline or multi-language online.
+        </p>
+
+        <div class="about-features">
+          <div class="about-feature-card">
+            <h3>Offline Neural TTS</h3>
+            <p>Powered by Kokoro-82M ONNX for private, zero-internet .wav speech generation.</p>
+          </div>
+          <div class="about-feature-card">
+            <h3>Online Multi-Language</h3>
+            <p>Powered by Edge Neural TTS for dozens of global languages and .mp3 export.</p>
+          </div>
+          <div class="about-feature-card">
+            <h3>Fast Workflow</h3>
+            <p>Clipboard paste, custom speed control, recent history, and Ctrl + Enter shortcut.</p>
+          </div>
+        </div>
+
+        <div class="about-footer">
+          <span class="about-credit">Developed by Chaniru Weerasinghe</span>
+          <div class="about-socials">
+            <div class="github-hover-wrap">
+              <a href="https://github.com/ChaniruWeerasinghe" target="_blank" rel="noreferrer" class="subtle-btn">GitHub ▾</a>
+              <div class="github-dropdown">
+                <a href="https://github.com/ChaniruWeerasinghe" target="_blank" rel="noreferrer">ChaniruWeerasinghe (New)</a>
+                <a href="https://github.com/Chanii2024" target="_blank" rel="noreferrer">Chanii2024 (Legacy)</a>
+              </div>
+            </div>
+            <a href="https://www.linkedin.com/in/chaniru-weerasinghe-36aa2a326/" target="_blank" rel="noreferrer" class="subtle-btn">LinkedIn</a>
+            <a href="https://www.instagram.com/chaniruweerasinghe" target="_blank" rel="noreferrer" class="subtle-btn">Instagram</a>
+            <a href="https://web.facebook.com/Chanii2003/" target="_blank" rel="noreferrer" class="subtle-btn">Facebook</a>
+          </div>
         </div>
       </div>
     </div>

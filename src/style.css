@@ -477,6 +477,141 @@ audio#audio-player {
   font-weight: 600;
 }
 
+.about-page {
+  position: fixed;
+  top: 44px;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 35;
+  background: var(--bg);
+  padding: 20px;
+  overflow-y: auto;
+}
+
+.about-container {
+  max-width: 820px;
+  margin: 0 auto;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: var(--shadow);
+}
+
+.about-header-brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.about-badge {
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.about-desc {
+  margin: 8px 0 16px;
+  font-size: 0.9rem;
+  line-height: 1.55;
+  color: var(--text-muted);
+}
+
+.about-features {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+@media (max-width: 700px) {
+  .about-features {
+    grid-template-columns: 1fr;
+  }
+}
+
+.about-feature-card {
+  padding: 12px;
+  border-radius: 9px;
+  border: 1px solid var(--border);
+  background: var(--surface-elevated);
+}
+
+.about-feature-card h3 {
+  margin: 0 0 6px;
+  font-size: 0.86rem;
+}
+
+.about-feature-card p {
+  margin: 0;
+  font-size: 0.8rem;
+  line-height: 1.45;
+  color: var(--text-muted);
+}
+
+.about-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding-top: 14px;
+  border-top: 1px solid var(--border);
+}
+
+.about-credit {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.about-socials {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.github-hover-wrap {
+  position: relative;
+}
+
+.github-dropdown {
+  position: absolute;
+  bottom: calc(100% + 6px);
+  left: 0;
+  min-width: 190px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  padding: 5px;
+  box-shadow: var(--shadow);
+  display: none;
+  flex-direction: column;
+  gap: 2px;
+  z-index: 45;
+}
+
+.github-hover-wrap:hover .github-dropdown {
+  display: flex;
+}
+
+.github-dropdown a {
+  padding: 7px 9px;
+  border-radius: 6px;
+  font-size: 0.8rem;
+  color: var(--text);
+  text-decoration: none;
+}
+
+.github-dropdown a:hover {
+  background: var(--accent-soft);
+}
+
 .modal-backdrop {
   position: fixed;
   inset: 0;
