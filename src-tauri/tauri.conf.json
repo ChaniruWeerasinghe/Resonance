@@ -27,6 +27,15 @@
   },
   "bundle": {
     "active": true,
-    "targets": "all"
+    "targets": "all",
+    "createUpdaterArtifacts": true
+  },
+  "plugins": {
+    "updater": {
+      "pubkey": "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IEQxM0QyRjA2RDMzNEI4Q0YKUldUUHVEVFRCaTg5MFhBc3hBN0xPZmwzTy9YSnB4SnBmU2tZdGdrVUdEY3ZoUFR6U1ZqZ3BPYSsK",
+      "endpoints": [
+        "https://github.com/ChaniruWeerasinghe/Resonance-PC-Releases/releases/latest/download/latest.json"
+      ]
+    }
   }
 }

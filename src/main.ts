@@ -1,4 +1,6 @@
 import { getCurrentWindow } from "@tauri-apps/api/window";
+import { check } from "@tauri-apps/plugin-updater";
+import { relaunch } from "@tauri-apps/plugin-process";
 
 const API_BASE = "http://127.0.0.1:8765";
 
@@ -369,22 +371,17 @@ checkUpdateBtn.addEventListener("click", async () => {
   checkUpdateBtn.disabled = true;
   updateStatusMsg.textContent = "Checking for updates...";
   try {
-    const res = await fetch(
-      "https://github.com/ChaniruWeerasinghe/Resonance-PC-Releases/releases/latest/download/latest.json"
-    );
-    if (!res.ok) {
-      updateStatusMsg.textContent = "No published releases found yet (v0.1.0).";
-      return;
-    }
-    const data = (await res.json()) as { version?: string };
-    if (data.version && data.version !== "0.1.0") {
-      updateStatusMsg.textContent = `Update available: v${data.version}`;
-      showToast(`Resonance v${data.version} is available.`);
+    const update = await check();
+    if (update) {
+      updateStatusMsg.textContent = `Downloading v${update.version}...`;
+      await update.downloadAndInstall();
+      updateStatusMsg.textContent = "Update installed. Restarting...";
+      await relaunch();
     } else {
       updateStatusMsg.textContent = "You are on the latest version (v0.1.0).";
     }
   } catch {
-    updateStatusMsg.textContent = "Could not reach update server.";
+    updateStatusMsg.textContent = "No published releases found yet (v0.1.0).";
   } finally {
     checkUpdateBtn.disabled = false;
   }

@@ -13,7 +13,7 @@
 - [x] Documentation (`docs/RELEASE_GUIDE.md`, `docs/SMARTSCREEN_WARNING.md`, `web/WEB_PLAN.md`)
 
 ## Remaining Tasks
-- [ ] Wire `tauri-plugin-updater` + generate Tauri signing keypair for 1-click auto-updates
+- [x] Wire `tauri-plugin-updater` + generate Tauri signing keypair for 1-click auto-updates
 - [ ] Bundle Python TTS backend (`PyInstaller` sidecar) so friends don't need Python installed
 - [ ] Build final Windows installer (`npm run tauri build`)
 - [ ] Publish first release (`v0.1.0`) to `Resonance-PC-Releases`
