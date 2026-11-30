@@ -24,7 +24,8 @@ const generateBtn = document.getElementById("generate-btn") as HTMLButtonElement
 const pasteBtn = document.getElementById("paste-btn") as HTMLButtonElement;
 const clearBtn = document.getElementById("clear-btn") as HTMLButtonElement;
 const themeToggleBtn = document.getElementById("theme-toggle") as HTMLButtonElement;
-const themeIcon = document.getElementById("theme-icon") as HTMLSpanElement;
+const themeIconMoon = document.getElementById("theme-icon-moon");
+const themeIconSun = document.getElementById("theme-icon-sun");
 const statusPill = document.getElementById("backend-status") as HTMLSpanElement | null;
 const statusText = statusPill?.querySelector(".status-text") as HTMLSpanElement | null;
 const playerBox = document.getElementById("player-box") as HTMLDivElement;
@@ -272,7 +273,8 @@ themeToggleBtn.addEventListener("click", () => {
   const html = document.documentElement;
   const next = html.getAttribute("data-theme") === "dark" ? "light" : "dark";
   html.setAttribute("data-theme", next);
-  themeIcon.textContent = next === "dark" ? "Light" : "Dark";
+  themeIconMoon?.classList.toggle("hidden", next === "dark");
+  themeIconSun?.classList.toggle("hidden", next !== "dark");
 });
 
 pasteBtn.addEventListener("click", async () => {
@@ -379,10 +381,10 @@ checkUpdateBtn.addEventListener("click", async () => {
       updateStatusMsg.textContent = "Update installed. Restarting...";
       await relaunch();
     } else {
-      updateStatusMsg.textContent = "You are on the latest version (v0.1.0).";
+      updateStatusMsg.textContent = "You are on the latest version (v0.1.1).";
     }
   } catch {
-    updateStatusMsg.textContent = "No published releases found yet (v0.1.0).";
+    updateStatusMsg.textContent = "No published releases found yet (v0.1.1).";
   } finally {
     checkUpdateBtn.disabled = false;
   }

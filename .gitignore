@@ -16,6 +16,12 @@ env/
 src-tauri/target/
 src-tauri/binaries/
 src-tauri/gen/
+installer/node_modules/
+installer/dist/
+installer/src-tauri/target/
+installer/src-tauri/gen/
+installer/src-tauri/payload.zip
+installer/*.exe
 
 # TTS Models & Generated Audio
 models/
