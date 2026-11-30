@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Resonance — Text to Speech</title>
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <div class="brand">
+          <div class="brand-mark" aria-hidden="true">R</div>
+          <div>
+            <h1>Resonance</h1>
+            <p class="subtitle">Written notes to natural speech</p>
+          </div>
+        </div>
+        <div class="topbar-actions">
+          <span id="backend-status" class="status-pill status-checking">Checking engine...</span>
+          <button id="theme-toggle" class="icon-btn" type="button" aria-label="Toggle theme" title="Toggle light/dark mode">
+            <span id="theme-icon">Dark</span>
+          </button>
+        </div>
+      </header>
+
+      <main class="main-grid">
+        <section class="card editor-card">
+          <div class="card-header">
+            <h2>Your Note</h2>
+            <div class="editor-actions">
+              <button id="paste-btn" class="ghost-btn" type="button">Paste Clipboard</button>
+              <button id="clear-btn" class="ghost-btn" type="button">Clear</button>
+            </div>
+          </div>
+
+          <textarea
+            id="note-input"
+            placeholder="Type or paste your written note here..."
+            maxlength="20000"
+            rows="10"
+          ></textarea>
+
+          <div class="input-meta">
+            <span id="validation-msg" class="validation-msg"></span>
+            <span id="char-count" class="char-count">0 / 20,000</span>
+          </div>
+        </section>
+
+        <section class="card controls-card">
+          <h2>Voice &amp; Output</h2>
+
+          <div class="control-group">
+            <label>Engine</label>
+            <div class="custom-dropdown" id="engine-dropdown">
+              <button type="button" class="dropdown-trigger" aria-expanded="false">
+                <span class="dropdown-value">Offline (Kokoro)</span>
+                <span class="dropdown-arrow">▾</span>
+              </button>
+              <ul class="dropdown-menu" role="listbox">
+                <li class="dropdown-item selected" data-value="offline">Offline (Kokoro — Private)</li>
+                <li class="dropdown-item" data-value="online">Online (Edge TTS — Multi-language)</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="control-group">
+            <label>Voice</label>
+            <div class="custom-dropdown" id="voice-dropdown">
+              <button type="button" class="dropdown-trigger" aria-expanded="false">
+                <span class="dropdown-value">Loading voices...</span>
+                <span class="dropdown-arrow">▾</span>
+              </button>
+              <ul class="dropdown-menu" role="listbox"></ul>
+            </div>
+          </div>
+
+          <div class="control-group">
+            <label>Speed</label>
+            <div class="custom-dropdown" id="speed-dropdown">
+              <button type="button" class="dropdown-trigger" aria-expanded="false">
+                <span class="dropdown-value">1.0x (Normal)</span>
+                <span class="dropdown-arrow">▾</span>
+              </button>
+              <ul class="dropdown-menu" role="listbox">
+                <li class="dropdown-item" data-value="0.75">0.75x (Slow)</li>
+                <li class="dropdown-item selected" data-value="1.0">1.0x (Normal)</li>
+                <li class="dropdown-item" data-value="1.25">1.25x (Brisk)</li>
+                <li class="dropdown-item" data-value="1.5">1.5x (Fast)</li>
+              </ul>
+            </div>
+          </div>
+
+          <button id="generate-btn" class="primary-btn" type="button">
+            Generate Speech Note
+          </button>
+
+          <div id="player-box" class="player-box hidden">
+            <div class="player-header">
+              <span id="player-title" class="player-title">Ready</span>
+              <a id="download-link" class="ghost-btn" download>Save Audio</a>
+            </div>
+            <audio id="audio-player" controls></audio>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

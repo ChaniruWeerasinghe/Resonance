@@ -1,0 +1,225 @@
+const API_BASE = "http://127.0.0.1:8765";
+
+interface VoiceOption {
+  id: string;
+  name: string;
+  lang: string;
+}
+
+const state = {
+  engine: "offline" as "offline" | "online",
+  voice: "af_heart",
+  speed: 1.0,
+  toastTimer: undefined as number | undefined,
+};
+
+const noteInput = document.getElementById("note-input") as HTMLTextAreaElement;
+const charCountEl = document.getElementById("char-count") as HTMLSpanElement;
+const validationMsgEl = document.getElementById("validation-msg") as HTMLSpanElement;
+const generateBtn = document.getElementById("generate-btn") as HTMLButtonElement;
+const pasteBtn = document.getElementById("paste-btn") as HTMLButtonElement;
+const clearBtn = document.getElementById("clear-btn") as HTMLButtonElement;
+const themeToggleBtn = document.getElementById("theme-toggle") as HTMLButtonElement;
+const themeIcon = document.getElementById("theme-icon") as HTMLSpanElement;
+const statusPill = document.getElementById("backend-status") as HTMLSpanElement;
+const playerBox = document.getElementById("player-box") as HTMLDivElement;
+const playerTitle = document.getElementById("player-title") as HTMLSpanElement;
+const audioPlayer = document.getElementById("audio-player") as HTMLAudioElement;
+const downloadLink = document.getElementById("download-link") as HTMLAnchorElement;
+const toastEl = document.getElementById("toast") as HTMLDivElement;
+
+function showToast(message: string): void {
+  if (state.toastTimer) {
+    window.clearTimeout(state.toastTimer);
+  }
+  toastEl.textContent = message;
+  toastEl.classList.remove("hidden");
+  state.toastTimer = window.setTimeout(() => {
+    toastEl.classList.add("hidden");
+  }, 3500);
+}
+
+function validateNote(): boolean {
+  const text = noteInput.value;
+  charCountEl.textContent = `${text.length.toLocaleString()} / 20,000`;
+
+  if (!text.trim()) {
+    validationMsgEl.textContent = "Enter a note to generate speech.";
+    return false;
+  }
+  if (text.length >= 19500) {
+    validationMsgEl.textContent = "Approaching 20,000 character limit.";
+    return true;
+  }
+  validationMsgEl.textContent = "";
+  return true;
+}
+
+function setupDropdown(
+  containerId: string,
+  onSelect: (value: string, label: string) => void
+): void {
+  const container = document.getElementById(containerId);
+  if (!container) return;
+  const trigger = container.querySelector(".dropdown-trigger") as HTMLButtonElement;
+  const valueSpan = container.querySelector(".dropdown-value") as HTMLSpanElement;
+  const menu = container.querySelector(".dropdown-menu") as HTMLUListElement;
+
+  trigger.addEventListener("click", (e) => {
+    e.stopPropagation();
+    document.querySelectorAll(".custom-dropdown.open").forEach((el) => {
+      if (el !== container) el.classList.remove("open");
+    });
+    const isOpen = container.classList.toggle("open");
+    trigger.setAttribute("aria-expanded", String(isOpen));
+  });
+
+  menu.addEventListener("click", (e) => {
+    const target = (e.target as HTMLElement).closest(".dropdown-item") as HTMLLIElement | null;
+    if (!target) return;
+    const val = target.dataset.value ?? "";
+    const label = target.textContent ?? val;
+    menu.querySelectorAll(".dropdown-item").forEach((item) => item.classList.remove("selected"));
+    target.classList.add("selected");
+    valueSpan.textContent = label;
+    container.classList.remove("open");
+    trigger.setAttribute("aria-expanded", "false");
+    onSelect(val, label);
+  });
+}
+
+document.addEventListener("click", () => {
+  document.querySelectorAll(".custom-dropdown.open").forEach((el) => {
+    el.classList.remove("open");
+  });
+});
+
+async function loadVoices(engine: "offline" | "online"): Promise<void> {
+  const voiceContainer = document.getElementById("voice-dropdown");
+  if (!voiceContainer) return;
+  const menu = voiceContainer.querySelector(".dropdown-menu") as HTMLUListElement;
+  const valueSpan = voiceContainer.querySelector(".dropdown-value") as HTMLSpanElement;
+
+  try {
+    const res = await fetch(`${API_BASE}/voices?engine=${engine}`);
+    if (!res.ok) throw new Error("Failed to fetch voices");
+    const data = (await res.json()) as { voices: VoiceOption[] };
+    const voices = data.voices;
+
+    menu.innerHTML = "";
+    voices.forEach((v, idx) => {
+      const li = document.createElement("li");
+      li.className = idx === 0 ? "dropdown-item selected" : "dropdown-item";
+      li.dataset.value = v.id;
+      li.textContent = `${v.name} (${v.lang})`;
+      menu.appendChild(li);
+    });
+
+    if (voices.length > 0) {
+      state.voice = voices[0].id;
+      valueSpan.textContent = `${voices[0].name} (${voices[0].lang})`;
+    }
+  } catch {
+    valueSpan.textContent = "Engine offline";
+    showToast("Could not reach local TTS engine.");
+  }
+}
+
+async function checkHealth(): Promise<void> {
+  try {
+    const res = await fetch(`${API_BASE}/health`);
+    if (!res.ok) throw new Error("Health check failed");
+    const data = (await res.json()) as { status: string; offline_ready: boolean };
+    statusPill.textContent = data.offline_ready ? "Engine Ready (Offline + Online)" : "Online Ready (Offline model missing)";
+    statusPill.className = "status-pill status-ok";
+  } catch {
+    statusPill.textContent = "Backend Not Running";
+    statusPill.className = "status-pill status-error";
+  }
+}
+
+async function generateSpeech(): Promise<void> {
+  if (!validateNote()) {
+    showToast("Please write or paste a note first.");
+    return;
+  }
+
+  generateBtn.disabled = true;
+  generateBtn.textContent = "Generating...";
+
+  try {
+    const res = await fetch(`${API_BASE}/synthesize`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        text: noteInput.value,
+        engine: state.engine,
+        voice: state.voice,
+        speed: state.speed,
+      }),
+    });
+
+    const data = await res.json();
+    if (!res.ok) {
+      throw new Error(data.detail || "Synthesis failed");
+    }
+
+    const audioUrl = `${API_BASE}${data.url}`;
+    audioPlayer.src = audioUrl;
+    downloadLink.href = audioUrl;
+    downloadLink.download = data.filename;
+    playerTitle.textContent = `${data.engine.toUpperCase()} • ${data.format.toUpperCase()}`;
+    playerBox.classList.remove("hidden");
+    await audioPlayer.play().catch(() => undefined);
+    showToast("Speech note ready.");
+  } catch (err) {
+    const msg = err instanceof Error ? err.message : "Could not generate speech.";
+    showToast(msg);
+  } finally {
+    generateBtn.disabled = false;
+    generateBtn.textContent = "Generate Speech Note";
+  }
+}
+
+themeToggleBtn.addEventListener("click", () => {
+  const html = document.documentElement;
+  const next = html.getAttribute("data-theme") === "dark" ? "light" : "dark";
+  html.setAttribute("data-theme", next);
+  themeIcon.textContent = next === "dark" ? "Light" : "Dark";
+});
+
+pasteBtn.addEventListener("click", async () => {
+  try {
+    const text = await navigator.clipboard.readText();
+    noteInput.value = text;
+    validateNote();
+    showToast("Pasted from clipboard.");
+  } catch {
+    showToast("Clipboard access unavailable.");
+  }
+});
+
+clearBtn.addEventListener("click", () => {
+  noteInput.value = "";
+  validateNote();
+});
+
+noteInput.addEventListener("input", validateNote);
+generateBtn.addEventListener("click", generateSpeech);
+
+setupDropdown("engine-dropdown", (val) => {
+  state.engine = val === "online" ? "online" : "offline";
+  void loadVoices(state.engine);
+});
+
+setupDropdown("voice-dropdown", (val) => {
+  state.voice = val;
+});
+
+setupDropdown("speed-dropdown", (val) => {
+  state.speed = parseFloat(val) || 1.0;
+});
+
+validateNote();
+void checkHealth();
+void loadVoices(state.engine);
