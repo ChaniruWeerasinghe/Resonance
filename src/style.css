@@ -34,12 +34,33 @@
   box-sizing: border-box;
 }
 
+/* Custom tiny scrollbars everywhere (no default browser scrollbars) */
+::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--accent);
+}
+
+html,
 body {
   margin: 0;
+  height: 100vh;
+  overflow: hidden;
   font-family: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
   background: var(--bg);
   color: var(--text);
-  min-height: 100vh;
   display: flex;
   flex-direction: column;
   transition: background 0.18s ease, color 0.18s ease;
@@ -161,8 +182,12 @@ body {
   width: 100%;
   max-width: 1040px;
   margin: 0 auto;
-  padding: 16px 20px 20px;
+  padding: 14px 20px 16px;
   flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
 }
 
 .workspace-grid {
@@ -379,15 +404,21 @@ audio#audio-player {
 
 .history-panel {
   margin-top: 14px;
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
 }
 
 .history-list {
   list-style: none;
   margin: 0;
-  padding: 0;
+  padding: 0 4px 0 0;
   display: flex;
   flex-direction: column;
   gap: 8px;
+  overflow-y: auto;
+  flex: 1;
 }
 
 .history-empty {
