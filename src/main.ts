@@ -11,8 +11,8 @@ interface VoiceOption {
 }
 
 const state = {
-  engine: "offline" as "offline" | "online",
-  voice: "af_heart",
+  engine: "online" as "offline" | "online",
+  voice: "en-US-AriaNeural",
   speed: 1.0,
   toastTimer: undefined as number | undefined,
 };
@@ -422,10 +422,10 @@ checkUpdateBtn.addEventListener("click", async () => {
       updateStatusMsg.textContent = `Update v${update.version} is available.`;
       checkUpdateBtn.textContent = "Download & Install";
     } else {
-      updateStatusMsg.textContent = "You are on the latest version (v0.1.5).";
+      updateStatusMsg.textContent = "You are on the latest version (v0.1.6).";
     }
   } catch {
-    updateStatusMsg.textContent = "No published releases found yet (v0.1.5).";
+    updateStatusMsg.textContent = "No published releases found yet (v0.1.6).";
   } finally {
     checkUpdateBtn.disabled = false;
   }
