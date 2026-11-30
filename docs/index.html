@@ -45,12 +45,11 @@
           <div class="hero-actions">
             <a
               href="https://github.com/ChaniruWeerasinghe/Resonance-PC-Releases/releases/latest"
-              class="btn-primary"
-              target="_blank"
-              rel="noreferrer"
+              class="btn-primary js-download-btn"
+              id="hero-download-btn"
             >
               <svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-              Download for Windows
+              <span class="btn-label">Download for Windows</span>
             </a>
             <a
               href="https://github.com/ChaniruWeerasinghe/Resonance-PC-Releases/releases/latest"
@@ -61,7 +60,7 @@
               Release Notes
             </a>
           </div>
-          <p class="hero-note">Windows 10 / 11 &nbsp;·&nbsp; x64 &nbsp;·&nbsp; Free forever</p>
+          <p class="hero-note">Windows 10 / 11 &nbsp;·&nbsp; x64 &nbsp;·&nbsp; Free forever &nbsp;·&nbsp; <span id="latest-ver">v0.1.5</span></p>
         </div>
 
         <!-- App preview card -->
@@ -177,12 +176,10 @@
           </div>
           <a
             href="https://github.com/ChaniruWeerasinghe/Resonance-PC-Releases/releases/latest"
-            class="btn-primary"
-            target="_blank"
-            rel="noreferrer"
+            class="btn-primary js-download-btn"
           >
             <svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-            Download Latest Release
+            <span class="btn-label">Download Latest Release</span>
           </a>
         </div>
       </section>
@@ -201,7 +198,7 @@
             <span class="footer-heading">Navigation</span>
             <a href="#features">Features</a>
             <a href="#install">Install Guide</a>
-            <a href="https://github.com/ChaniruWeerasinghe/Resonance-PC-Releases/releases/latest" target="_blank" rel="noreferrer">Download</a>
+            <a href="https://github.com/ChaniruWeerasinghe/Resonance-PC-Releases/releases/latest" class="js-download-btn">Download</a>
           </div>
           <div class="footer-col">
             <span class="footer-heading">Build Stack</span>
@@ -272,6 +269,47 @@
         ghWrap.classList.toggle('open');
       });
       document.addEventListener('click', () => ghWrap.classList.remove('open'));
+
+      // -----------------------------------------------------------------
+      // Auto-resolve latest release download URL via GitHub API
+      // Sets all .js-download-btn links to direct-download the .exe
+      // -----------------------------------------------------------------
+      (async () => {
+        try {
+          const API = 'https://api.github.com/repos/ChaniruWeerasinghe/Resonance-PC-Releases/releases/latest';
+          const res = await fetch(API, { headers: { Accept: 'application/vnd.github+json' } });
+          if (!res.ok) return;
+          const data = await res.json();
+
+          // Find the setup .exe asset
+          const asset = (data.assets || []).find(a =>
+            a.name.endsWith('.exe') && a.name.toLowerCase().includes('setup')
+          );
+          if (!asset) return;
+
+          const dlUrl = asset.browser_download_url;
+          const version = data.tag_name || '';
+
+          // Update all download buttons — direct download, no new tab
+          document.querySelectorAll('.js-download-btn').forEach(btn => {
+            btn.setAttribute('href', dlUrl);
+            btn.setAttribute('download', asset.name);
+            btn.removeAttribute('target');
+            btn.removeAttribute('rel');
+            const label = btn.querySelector('.btn-label');
+            if (label) label.textContent = `Download for Windows (${version})`;
+          });
+
+          // Update version pill + hero note
+          const verSpan = document.getElementById('latest-ver');
+          if (verSpan) verSpan.textContent = version;
+          const pill = document.querySelector('.pill');
+          if (pill) pill.textContent = `${version} \u00b7 Free & Open Source`;
+
+        } catch (_) {
+          // Silently fall back to GitHub releases page links
+        }
+      })();
     </script>
 
   </body>
