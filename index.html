@@ -3,42 +3,54 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Resonance — Text to Speech</title>
+    <title>Resonance</title>
     <link rel="stylesheet" href="/src/style.css" />
   </head>
   <body>
-    <div class="app-shell">
-      <header class="topbar">
-        <div class="brand">
-          <div class="brand-mark" aria-hidden="true">R</div>
-          <div>
-            <h1>Resonance</h1>
-            <p class="subtitle">Written notes to natural speech</p>
-          </div>
-        </div>
-        <div class="topbar-actions">
-          <span id="backend-status" class="status-pill status-checking">Checking engine...</span>
-          <button id="theme-toggle" class="icon-btn" type="button" aria-label="Toggle theme" title="Toggle light/dark mode">
-            <span id="theme-icon">Dark</span>
+    <header class="titlebar" data-tauri-drag-region>
+      <div class="titlebar-brand" data-tauri-drag-region>
+        <img src="/logo.jpg" alt="Resonance logo" class="titlebar-logo" />
+        <img src="/logo-text.jpg" alt="RESONANCE" class="titlebar-wordmark" />
+      </div>
+
+      <div class="titlebar-right">
+        <span id="backend-status" class="status-dot-pill status-checking" title="Engine status">
+          <span class="dot"></span>
+          <span class="status-text">Checking...</span>
+        </span>
+        <button id="theme-toggle" class="titlebar-btn" type="button" aria-label="Toggle theme" title="Toggle light/dark mode">
+          <span id="theme-icon">Dark</span>
+        </button>
+        <div class="window-controls">
+          <button id="win-min" class="win-btn" type="button" aria-label="Minimize" title="Minimize">
+            <svg width="12" height="12" viewBox="0 0 12 12"><rect x="2" y="5.5" width="8" height="1.2" rx="0.6" fill="currentColor"/></svg>
+          </button>
+          <button id="win-max" class="win-btn" type="button" aria-label="Maximize" title="Maximize">
+            <svg width="12" height="12" viewBox="0 0 12 12"><rect x="2.2" y="2.2" width="7.6" height="7.6" rx="1.2" fill="none" stroke="currentColor" stroke-width="1.2"/></svg>
+          </button>
+          <button id="win-close" class="win-btn win-close" type="button" aria-label="Close" title="Close">
+            <svg width="12" height="12" viewBox="0 0 12 12"><path d="M2.5 2.5L9.5 9.5M9.5 2.5L2.5 9.5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>
           </button>
         </div>
-      </header>
+      </div>
+    </header>
 
-      <main class="main-grid">
-        <section class="card editor-card">
-          <div class="card-header">
-            <h2>Your Note</h2>
-            <div class="editor-actions">
-              <button id="paste-btn" class="ghost-btn" type="button">Paste Clipboard</button>
-              <button id="clear-btn" class="ghost-btn" type="button">Clear</button>
+    <div class="app-shell">
+      <main class="workspace-grid">
+        <section class="panel editor-panel">
+          <div class="panel-bar">
+            <span class="panel-label">Note</span>
+            <div class="panel-actions">
+              <button id="paste-btn" class="subtle-btn" type="button">Paste</button>
+              <button id="clear-btn" class="subtle-btn" type="button">Clear</button>
             </div>
           </div>
 
           <textarea
             id="note-input"
-            placeholder="Type or paste your written note here..."
+            placeholder="Write or paste your note here... (Ctrl + Enter to generate)"
             maxlength="20000"
-            rows="10"
+            rows="12"
           ></textarea>
 
           <div class="input-meta">
@@ -47,8 +59,10 @@
           </div>
         </section>
 
-        <section class="card controls-card">
-          <h2>Voice &amp; Output</h2>
+        <section class="panel controls-panel">
+          <div class="panel-bar">
+            <span class="panel-label">Voice &amp; Output</span>
+          </div>
 
           <div class="control-group">
             <label>Engine</label>
@@ -98,17 +112,17 @@
           <div id="player-box" class="player-box hidden">
             <div class="player-header">
               <span id="player-title" class="player-title">Ready</span>
-              <a id="download-link" class="ghost-btn" download>Save Audio</a>
+              <a id="download-link" class="subtle-btn" download>Save Audio</a>
             </div>
             <audio id="audio-player" controls></audio>
           </div>
         </section>
       </main>
 
-      <section class="card history-card">
-        <div class="card-header">
-          <h2>Recent Speech Notes</h2>
-          <button id="clear-history-btn" class="ghost-btn" type="button">Clear History</button>
+      <section class="panel history-panel">
+        <div class="panel-bar">
+          <span class="panel-label">Recent Speech Notes</span>
+          <button id="clear-history-btn" class="subtle-btn" type="button">Clear</button>
         </div>
         <ul id="history-list" class="history-list">
           <li class="history-empty">No speech notes yet.</li>

@@ -1,3 +1,5 @@
+import { getCurrentWindow } from "@tauri-apps/api/window";
+
 const API_BASE = "http://127.0.0.1:8765";
 
 interface VoiceOption {
@@ -22,6 +24,7 @@ const clearBtn = document.getElementById("clear-btn") as HTMLButtonElement;
 const themeToggleBtn = document.getElementById("theme-toggle") as HTMLButtonElement;
 const themeIcon = document.getElementById("theme-icon") as HTMLSpanElement;
 const statusPill = document.getElementById("backend-status") as HTMLSpanElement;
+const statusText = statusPill.querySelector(".status-text") as HTMLSpanElement;
 const playerBox = document.getElementById("player-box") as HTMLDivElement;
 const playerTitle = document.getElementById("player-title") as HTMLSpanElement;
 const audioPlayer = document.getElementById("audio-player") as HTMLAudioElement;
@@ -197,11 +200,11 @@ async function checkHealth(): Promise<void> {
     const res = await fetch(`${API_BASE}/health`);
     if (!res.ok) throw new Error("Health check failed");
     const data = (await res.json()) as { status: string; offline_ready: boolean };
-    statusPill.textContent = data.offline_ready ? "Engine Ready (Offline + Online)" : "Online Ready (Offline model missing)";
-    statusPill.className = "status-pill status-ok";
+    statusText.textContent = data.offline_ready ? "Ready" : "Online Only";
+    statusPill.className = "status-dot-pill status-ok";
   } catch {
-    statusPill.textContent = "Backend Not Running";
-    statusPill.className = "status-pill status-error";
+    statusText.textContent = "Offline";
+    statusPill.className = "status-dot-pill status-error";
   }
 }
 
@@ -314,3 +317,13 @@ validateNote();
 renderHistory();
 void checkHealth();
 void loadVoices(state.engine);
+
+// Custom frameless window controls
+try {
+  const appWindow = getCurrentWindow();
+  document.getElementById("win-min")?.addEventListener("click", () => void appWindow.minimize());
+  document.getElementById("win-max")?.addEventListener("click", () => void appWindow.toggleMaximize());
+  document.getElementById("win-close")?.addEventListener("click", () => void appWindow.close());
+} catch {
+  // Ignore when running in browser preview
+}
