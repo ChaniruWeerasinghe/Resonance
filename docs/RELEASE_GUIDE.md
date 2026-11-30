@@ -65,7 +65,20 @@ Used for **website downloads** (`Resonance-Setup-vX.Y.Z.exe`). Models are **not*
    npm run tauri build -- --no-bundle
    ```
 2. Pack `payload.zip` containing `resonance.exe` and `resonance-backend.exe` (from `src-tauri/target/release/resonance.exe` and `src-tauri/binaries/resonance-backend-x86_64-pc-windows-msvc.exe` renamed to `resonance-backend.exe`).
-3. Append `payload.zip` as a self-extracting trailer to `installer/src-tauri/target/release/resonance-installer.exe` to produce `Resonance-Setup-vX.Y.Z.exe`.
+3. Append `payload.zip` **AND the 16-byte trailer** (`8-byte u64 LE payload length` + `8-byte ASCII "RESONANC"`) to `installer/src-tauri/target/release/resonance-setup.exe`:
+   ```powershell
+   $b1 = [System.IO.File]::ReadAllBytes("installer\src-tauri\target\release\resonance-setup.exe")
+   $b2 = [System.IO.File]::ReadAllBytes("installer\payload.zip")
+   $lenBytes = [System.BitConverter]::GetBytes([uint64]$b2.Length)
+   $magicBytes = [System.Text.Encoding]::ASCII.GetBytes("RESONANC")
+
+   $fsOut = [System.IO.File]::Create("Resonance-Setup-vX.Y.Z.exe")
+   $fsOut.Write($b1, 0, $b1.Length)
+   $fsOut.Write($b2, 0, $b2.Length)
+   $fsOut.Write($lenBytes, 0, 8)
+   $fsOut.Write($magicBytes, 0, 8)
+   $fsOut.Close()
+   ```
 
 ### 5. Generate `latest.json` (No UTF-8 BOM)
 Write `latest.json` using `[System.IO.File]::WriteAllText(..., [System.Text.UTF8Encoding]::new($false))` so Tauri's JSON parser does not fail on a BOM:
