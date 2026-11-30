@@ -101,15 +101,17 @@ class ResonanceTTS:
         try:
             import edge_tts
             voices = await edge_tts.list_voices()
-            formatted = [
+            top_ids = {v["id"] for v in ONLINE_VOICES_DEFAULT}
+            rest = [
                 {
                     "id": v["ShortName"],
                     "name": f"{v['FriendlyName'].replace('Microsoft ', '').replace(' Online (Natural)', '')}",
                     "lang": v["Locale"],
                 }
                 for v in voices
+                if v["ShortName"] not in top_ids
             ]
-            return formatted if formatted else ONLINE_VOICES_DEFAULT
+            return ONLINE_VOICES_DEFAULT + rest if rest else ONLINE_VOICES_DEFAULT
         except Exception:
             return ONLINE_VOICES_DEFAULT
 
