@@ -18,4 +18,4 @@
 - [x] Build final Windows installer (`npm run tauri build`)
 - [x] Publish first release (`v0.1.0`) to `Resonance-PC-Releases`
 - [x] Build the Resonance landing & download website (`web/`)
-- [ ] Final report: total disk space (MB) and Wi-Fi data (MB) used
+- [x] Final report: total disk space (MB) and Wi-Fi data (MB) used
