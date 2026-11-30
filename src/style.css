@@ -618,10 +618,7 @@ audio#audio-player {
   justify-content: space-between;
   flex-wrap: wrap;
   gap: 10px;
-  padding: 10px 14px;
-  border-radius: 9px;
-  border: 1px solid var(--border);
-  background: var(--surface);
+  padding: 4px 0;
   font-size: 0.78rem;
   color: var(--text-muted);
 }
