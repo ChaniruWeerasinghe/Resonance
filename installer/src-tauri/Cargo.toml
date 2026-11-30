@@ -1,6 +1,6 @@
 [package]
 name = "resonance-setup"
-version = "0.1.6"
+version = "0.1.7"
 description = "Resonance Custom Installer"
 authors = ["Chaniru Weerasinghe"]
 edition = "2021"

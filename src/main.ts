@@ -422,10 +422,10 @@ checkUpdateBtn.addEventListener("click", async () => {
       updateStatusMsg.textContent = `Update v${update.version} is available.`;
       checkUpdateBtn.textContent = "Download & Install";
     } else {
-      updateStatusMsg.textContent = "You are on the latest version (v0.1.6).";
+      updateStatusMsg.textContent = "You are on the latest version (v0.1.7).";
     }
   } catch {
-    updateStatusMsg.textContent = "No published releases found yet (v0.1.6).";
+    updateStatusMsg.textContent = "No published releases found yet (v0.1.7).";
   } finally {
     checkUpdateBtn.disabled = false;
   }
@@ -562,3 +562,59 @@ modelDownloadBtn.addEventListener("click", () => {
 
 // Check model status on startup
 void checkModelStatus();
+
+// ---------------------------------------------------------------------------
+// Custom Audio Player
+// ---------------------------------------------------------------------------
+const playerPlayBtn = document.getElementById("player-play-btn") as HTMLButtonElement;
+const playIcon = document.getElementById("play-icon") as unknown as SVGElement;
+const pauseIcon = document.getElementById("pause-icon") as unknown as SVGElement;
+const playerSeek = document.getElementById("player-seek") as HTMLInputElement;
+const playerTime = document.getElementById("player-time") as HTMLSpanElement;
+
+function fmtTime(sec: number): string {
+  if (!isFinite(sec) || sec < 0) return "0:00";
+  const m = Math.floor(sec / 60);
+  const s = Math.floor(sec % 60);
+  return `${m}:${s < 10 ? "0" : ""}${s}`;
+}
+
+function syncPlayIcons(): void {
+  const playing = !audioPlayer.paused && !audioPlayer.ended;
+  playIcon.classList.toggle("hidden", playing);
+  pauseIcon.classList.toggle("hidden", !playing);
+}
+
+playerPlayBtn.addEventListener("click", () => {
+  if (audioPlayer.paused) {
+    void audioPlayer.play().catch(() => undefined);
+  } else {
+    audioPlayer.pause();
+  }
+});
+
+audioPlayer.addEventListener("play", syncPlayIcons);
+audioPlayer.addEventListener("pause", syncPlayIcons);
+audioPlayer.addEventListener("ended", () => {
+  syncPlayIcons();
+  playerSeek.value = "0";
+});
+
+audioPlayer.addEventListener("loadedmetadata", () => {
+  playerTime.textContent = `0:00 / ${fmtTime(audioPlayer.duration)}`;
+  playerSeek.value = "0";
+});
+
+audioPlayer.addEventListener("timeupdate", () => {
+  const dur = audioPlayer.duration || 0;
+  const cur = audioPlayer.currentTime || 0;
+  playerSeek.value = dur > 0 ? String((cur / dur) * 100) : "0";
+  playerTime.textContent = `${fmtTime(cur)} / ${fmtTime(dur)}`;
+});
+
+playerSeek.addEventListener("input", () => {
+  const dur = audioPlayer.duration || 0;
+  if (dur > 0) {
+    audioPlayer.currentTime = (parseFloat(playerSeek.value) / 100) * dur;
+  }
+});
