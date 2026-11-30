@@ -381,10 +381,10 @@ checkUpdateBtn.addEventListener("click", async () => {
       updateStatusMsg.textContent = "Update installed. Restarting...";
       await relaunch();
     } else {
-      updateStatusMsg.textContent = "You are on the latest version (v0.1.3).";
+      updateStatusMsg.textContent = "You are on the latest version (v0.1.4).";
     }
   } catch {
-    updateStatusMsg.textContent = "No published releases found yet (v0.1.3).";
+    updateStatusMsg.textContent = "No published releases found yet (v0.1.4).";
   } finally {
     checkUpdateBtn.disabled = false;
   }
