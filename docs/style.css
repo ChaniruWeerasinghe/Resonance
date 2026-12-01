@@ -630,6 +630,22 @@ code {
   color: var(--text-faint);
 }
 
+@media (min-width: 861px) {
+  .hero {
+    min-height: calc(100vh - 60px);
+  }
+  .features,
+  .install,
+  .releases {
+    min-height: calc(100vh - 60px);
+    display: flex;
+    align-items: center;
+  }
+  .section-inner {
+    width: 100%;
+  }
+}
+
 /* ---- RESPONSIVE ---- */
 @media (max-width: 860px) {
   .hero {
