@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import os
+import re
 import sys
 import uuid
 from dataclasses import dataclass
@@ -115,8 +116,27 @@ class ResonanceTTS:
         except Exception:
             return ONLINE_VOICES_DEFAULT
 
+    def _clean_text_for_speech(self, text: str) -> str:
+        # Remove fenced code block markers
+        text = re.sub(r"```[\w]*\n?", "", text)
+        # Remove inline code backticks
+        text = text.replace("`", "")
+        # Remove markdown headings (#, ##, ...)
+        text = re.sub(r"^\s*#{1,6}\s+", "", text, flags=re.MULTILINE)
+        # Remove blockquote markers (>)
+        text = re.sub(r"^\s*>\s?", "", text, flags=re.MULTILINE)
+        # Remove bullet list prefixes (*, -, +, •)
+        text = re.sub(r"^\s*[-*+•]\s+", "", text, flags=re.MULTILINE)
+        # Remove horizontal rules (---, ***, ___)
+        text = re.sub(r"^\s*[-*_]{3,}\s*$", "", text, flags=re.MULTILINE)
+        # Remove bold/italic/strikethrough markers (*, _, ~)
+        text = re.sub(r"[*_~]{1,3}", "", text)
+        # Collapse excessive blank lines
+        text = re.sub(r"\n{3,}", "\n\n", text)
+        return text.strip()
+
     def _validate_inputs(self, text: str, speed: float) -> str:
-        cleaned = text.strip()
+        cleaned = self._clean_text_for_speech(text)
         if not cleaned:
             raise TTSEngineError("Text cannot be empty.")
         if not (0.5 <= speed <= 2.0):

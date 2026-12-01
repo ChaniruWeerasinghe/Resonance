@@ -973,3 +973,47 @@ audio#audio-player {
   font-variant-numeric: tabular-nums;
   color: var(--text-muted);
 }
+
+/* ---- Glowing border on Generate button ---- */
+@property --btn-angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+
+@keyframes btn-border-spin {
+  to {
+    --btn-angle: 360deg;
+  }
+}
+
+.primary-btn.is-generating {
+  position: relative;
+  z-index: 0;
+  border: 2px solid transparent;
+  background-clip: padding-box;
+  box-shadow: 0 0 14px rgba(99, 102, 241, 0.35);
+}
+
+.primary-btn.is-generating::before {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  z-index: -1;
+  border-radius: inherit;
+  padding: 2px;
+  background: conic-gradient(
+    from var(--btn-angle),
+    transparent 0deg,
+    transparent 240deg,
+    #818cf8 300deg,
+    #ffffff 340deg,
+    #818cf8 360deg
+  );
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  animation: btn-border-spin 1.4s linear infinite;
+}

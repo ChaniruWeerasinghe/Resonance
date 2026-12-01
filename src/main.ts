@@ -220,6 +220,7 @@ async function generateSpeech(): Promise<void> {
   }
 
   generateBtn.disabled = true;
+  generateBtn.classList.add("is-generating");
   generateBtn.textContent = "Generating...";
 
   try {
@@ -265,6 +266,7 @@ async function generateSpeech(): Promise<void> {
     showToast(msg);
   } finally {
     generateBtn.disabled = false;
+    generateBtn.classList.remove("is-generating");
     generateBtn.textContent = "Generate Speech Note";
   }
 }
@@ -422,10 +424,10 @@ checkUpdateBtn.addEventListener("click", async () => {
       updateStatusMsg.textContent = `Update v${update.version} is available.`;
       checkUpdateBtn.textContent = "Download & Install";
     } else {
-      updateStatusMsg.textContent = "You are on the latest version (v0.1.7).";
+      updateStatusMsg.textContent = "You are on the latest version (v0.1.8).";
     }
   } catch {
-    updateStatusMsg.textContent = "No published releases found yet (v0.1.7).";
+    updateStatusMsg.textContent = "No published releases found yet (v0.1.8).";
   } finally {
     checkUpdateBtn.disabled = false;
   }
