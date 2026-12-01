@@ -1004,3 +1004,19 @@ audio#audio-player {
   );
   animation: btn-glow-sweep 1.2s ease-in-out infinite;
 }
+
+/* ---- Update badge dot on Settings icon ---- */
+#settings-btn {
+  position: relative;
+}
+
+#settings-btn.has-update::after {
+  content: "";
+  position: absolute;
+  top: 5px;
+  right: 5px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--accent);
+}

@@ -424,10 +424,10 @@ checkUpdateBtn.addEventListener("click", async () => {
       updateStatusMsg.textContent = `Update v${update.version} is available.`;
       checkUpdateBtn.textContent = "Download & Install";
     } else {
-      updateStatusMsg.textContent = "You are on the latest version (v0.1.9).";
+      updateStatusMsg.textContent = "You are on the latest version (v0.1.10).";
     }
   } catch {
-    updateStatusMsg.textContent = "No published releases found yet (v0.1.9).";
+    updateStatusMsg.textContent = "No published releases found yet (v0.1.10).";
   } finally {
     checkUpdateBtn.disabled = false;
   }
@@ -564,6 +564,22 @@ modelDownloadBtn.addEventListener("click", () => {
 
 // Check model status on startup
 void checkModelStatus();
+
+// Silent startup update check
+void (async () => {
+  try {
+    const update = await check();
+    if (update) {
+      pendingUpdate = update;
+      updateStatusMsg.textContent = `Update v${update.version} is available.`;
+      checkUpdateBtn.textContent = "Download & Install";
+      document.getElementById("settings-btn")?.classList.add("has-update");
+      showToast(`Update v${update.version} available — open Settings to install.`);
+    }
+  } catch {
+    // Ignore startup check failures (e.g. offline)
+  }
+})();
 
 // ---------------------------------------------------------------------------
 // Custom Audio Player
