@@ -221,7 +221,6 @@ async function generateSpeech(): Promise<void> {
 
   generateBtn.disabled = true;
   generateBtn.classList.add("is-generating");
-  generateBtn.textContent = "Generating...";
 
   try {
     const res = await fetch(`${API_BASE}/synthesize`, {
@@ -320,6 +319,7 @@ setupDropdown("voice-dropdown", (val) => {
 
 setupDropdown("speed-dropdown", (val) => {
   state.speed = parseFloat(val) || 1.0;
+  audioPlayer.playbackRate = state.speed;
 });
 
 validateNote();
@@ -424,10 +424,10 @@ checkUpdateBtn.addEventListener("click", async () => {
       updateStatusMsg.textContent = `Update v${update.version} is available.`;
       checkUpdateBtn.textContent = "Download & Install";
     } else {
-      updateStatusMsg.textContent = "You are on the latest version (v0.1.8).";
+      updateStatusMsg.textContent = "You are on the latest version (v0.1.9).";
     }
   } catch {
-    updateStatusMsg.textContent = "No published releases found yet (v0.1.8).";
+    updateStatusMsg.textContent = "No published releases found yet (v0.1.9).";
   } finally {
     checkUpdateBtn.disabled = false;
   }
