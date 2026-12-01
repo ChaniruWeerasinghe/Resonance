@@ -646,9 +646,18 @@ code {
 @media (max-width: 540px) {
   .feature-grid { grid-template-columns: 1fr; }
   .footer-cols { grid-template-columns: 1fr; }
+  .hero { padding: 40px 16px; gap: 32px; }
   .hero h1 { font-size: 26px; }
-  .hero-actions { flex-direction: column; }
+  .hero-actions { flex-direction: column; width: 100%; }
   .btn-primary, .btn-secondary { width: 100%; justify-content: center; }
+  .features, .install, .releases { padding: 48px 16px; }
+  .section-title { margin-bottom: 28px; }
+  .specs-card { padding: 18px; }
+  .specs-row { flex-wrap: wrap; gap: 4px; }
+  .specs-row dd { text-align: left; }
+  .releases-header { flex-direction: column; align-items: flex-start; gap: 10px; }
+  .releases-list { max-height: 380px; padding-right: 6px; }
+  .footer { padding: 36px 16px 24px; }
   .footer-bottom { flex-direction: column; align-items: flex-start; }
   .nav-links a { display: none; }
 }
