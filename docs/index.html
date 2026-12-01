@@ -27,6 +27,7 @@
         <nav class="nav-links">
           <a href="#features">Features</a>
           <a href="#install">Install</a>
+          <a href="#releases">Releases</a>
           <a href="https://github.com/ChaniruWeerasinghe/Resonance" target="_blank" rel="noreferrer">GitHub</a>
           <button id="theme-toggle" class="theme-btn" type="button" aria-label="Toggle theme">
             <!-- moon icon (shown in light mode) -->
@@ -191,6 +192,22 @@
         </div>
       </section>
 
+      <!-- RELEASES -->
+      <section id="releases" class="releases">
+        <div class="section-inner">
+          <div class="releases-header">
+            <div>
+              <h2 class="section-title" style="margin-bottom: 4px;">Releases</h2>
+              <p class="releases-sub">VERSION ARCHIVE</p>
+            </div>
+            <span class="releases-platform-pill">Windows x64</span>
+          </div>
+          <div id="releases-list" class="releases-list">
+            <p class="releases-loading">Loading releases from GitHub...</p>
+          </div>
+        </div>
+      </section>
+
     </main>
 
     <!-- FOOTER -->
@@ -315,6 +332,59 @@
 
         } catch (_) {
           // Silently fall back to GitHub releases page links
+        }
+      })();
+
+      // Fetch & render all releases for the Version Archive section
+      (async () => {
+        const listEl = document.getElementById('releases-list');
+        if (!listEl) return;
+        try {
+          const res = await fetch('https://api.github.com/repos/ChaniruWeerasinghe/Resonance-PC-Releases/releases', {
+            headers: { Accept: 'application/vnd.github+json' }
+          });
+          if (!res.ok) throw new Error('Failed');
+          const all = await res.json();
+          const releases = all.filter(r => !r.prerelease && !r.draft && r.tag_name !== 'models');
+          if (!releases.length) {
+            listEl.innerHTML = '<p class="releases-loading">No releases published yet.</p>';
+            return;
+          }
+
+          listEl.innerHTML = '';
+          releases.forEach((rel, idx) => {
+            const dateStr = new Date(rel.published_at).toLocaleDateString('en-US', {
+              month: 'short', day: 'numeric', year: 'numeric'
+            }).toUpperCase();
+
+            const lines = (rel.body || '')
+              .split(/\r?\n/)
+              .map(l => l.trim())
+              .filter(l => l.length > 0 && !l.startsWith('#'));
+
+            const notesHtml = lines.length
+              ? lines.map(l => `<p class="release-line">${l.replace(/</g, '&lt;').replace(/>/g, '&gt;')}</p>`).join('')
+              : '<p class="release-line">No release notes provided.</p>';
+
+            const row = document.createElement('div');
+            row.className = 'release-row' + (idx === 0 ? ' is-current' : '');
+            row.innerHTML = `
+              <div class="release-left">
+                <span class="release-ver">${rel.tag_name.toUpperCase()}</span>
+                <span class="release-date">${dateStr}</span>
+              </div>
+              <div class="release-body">
+                <p class="release-heading">Resonance ${rel.tag_name} release notes:</p>
+                ${notesHtml}
+              </div>
+              <div class="release-right">
+                ${idx === 0 ? '<span class="current-badge">CURRENT</span>' : ''}
+              </div>
+            `;
+            listEl.appendChild(row);
+          });
+        } catch (_) {
+          listEl.innerHTML = '<p class="releases-loading">Could not load releases from GitHub.</p>';
         }
       })();
     </script>

@@ -581,3 +581,141 @@ code {
   .footer-bottom { flex-direction: column; align-items: flex-start; }
   .nav-links a { display: none; }
 }
+
+/* ---- RELEASES ARCHIVE ---- */
+.releases {
+  padding: 80px 24px;
+  border-top: 1px solid var(--border);
+  background: var(--bg-alt);
+}
+
+.releases-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 36px;
+}
+
+.releases-sub {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  color: var(--text-faint);
+}
+
+.releases-platform-pill {
+  padding: 6px 14px;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 600;
+  background: var(--accent);
+  color: #fff;
+}
+
+.releases-list {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  max-height: 460px;
+  overflow-y: auto;
+  padding-right: 12px;
+}
+
+.releases-list::-webkit-scrollbar { width: 5px; }
+.releases-list::-webkit-scrollbar-track { background: transparent; }
+.releases-list::-webkit-scrollbar-thumb {
+  background: var(--accent);
+  border-radius: 999px;
+}
+
+.releases-loading {
+  font-size: 14px;
+  color: var(--text-muted);
+}
+
+.release-row {
+  display: grid;
+  grid-template-columns: 120px 1fr auto;
+  gap: 24px;
+  align-items: start;
+}
+
+.release-left {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding-right: 18px;
+  border-right: 2px solid var(--border);
+}
+
+.release-row.is-current .release-left {
+  border-right-color: var(--accent);
+}
+
+.release-ver {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.release-row.is-current .release-ver {
+  color: var(--accent);
+}
+
+.release-date {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--text-faint);
+}
+
+.release-body {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.release-heading {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--text);
+  margin-bottom: 4px;
+}
+
+.release-line {
+  font-size: 13px;
+  color: var(--text-muted);
+  line-height: 1.55;
+}
+
+.current-badge {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 6px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--accent);
+  border: 1px solid var(--accent);
+  background: transparent;
+}
+
+@media (max-width: 640px) {
+  .release-row {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+  .release-left {
+    border-right: none;
+    border-bottom: 2px solid var(--border);
+    padding-right: 0;
+    padding-bottom: 8px;
+    flex-direction: row;
+    align-items: baseline;
+    gap: 12px;
+  }
+  .release-row.is-current .release-left {
+    border-bottom-color: var(--accent);
+  }
+}
