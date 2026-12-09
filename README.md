@@ -28,3 +28,7 @@ Build the Windows installer (`.msi` / `.exe`) with:
 ```powershell
 npm run tauri build
 ```
+
+---
+Part of [C-Stacks](https://cstacks.app) — Free web tools & utilities.
+
